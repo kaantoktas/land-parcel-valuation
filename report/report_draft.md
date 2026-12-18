@@ -12,7 +12,7 @@ Department of Computer Engineering, Karabük University
 
 **Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
-GitHub: https://github.com/USERNAME/land-parcel-valuation · Zenodo DOI: 10.5281/zenodo.XXXXXXX · Hosted system: https://YOUR-APP.streamlit.app
+GitHub: https://github.com/kaantoktas/land-parcel-valuation · Zenodo DOI: 10.5281/zenodo.XXXXXXX · Hosted system: https://YOUR-APP.streamlit.app
 
 December 2026
 
