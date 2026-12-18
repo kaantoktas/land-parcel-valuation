@@ -51,8 +51,10 @@ TAPU_ALIASES = {"müstakil": "Müstakil Tapulu", "hisseli": "Hisseli Tapu", "irt
                 "mülkiyet": "Kat Mülkiyeti", "tahsis": "Tahsis", "zilliyet": "Zilliyet"}
 
 
-def parse_number(x):
-    """Parse Turkish formatted numbers: '1.250.000 TL' -> 1250000, '1,5' -> 1.5, 'Belirtilmemiş' -> NaN."""
+def parse_number(x, thousands: bool = True):
+    """Parse Turkish formatted numbers: '1.250.000 TL' -> 1250000, '1,5' -> 1.5, 'Belirtilmemiş' -> NaN.
+
+    thousands=False for coordinates and ratios, where '29.528' is a decimal number, not 29528."""
     if x is None:
         return np.nan
     if isinstance(x, (int, float, np.integer, np.floating)):
@@ -65,7 +67,7 @@ def parse_number(x):
         s = s.replace(".", "").replace(",", ".")
     elif "," in s:                     # 1,5
         s = s.replace(",", ".")
-    elif s.count(".") > 1 or re.fullmatch(r"\d{1,3}(\.\d{3})+", s):   # 1.250.000
+    elif thousands and (s.count(".") > 1 or re.fullmatch(r"\d{1,3}(\.\d{3})+", s)):   # 1.250.000
         s = s.replace(".", "")
     try:
         return float(s)
@@ -80,7 +82,7 @@ def clean_listings(df: pd.DataFrame) -> pd.DataFrame:
     for c in ["fiyat_tl", "m2", "emsal", "gabari", "latitude", "longitude"]:
         if c not in df:
             df[c] = np.nan
-        df[c] = df[c].map(parse_number)
+        df[c] = df[c].map(lambda v, t=c in ("fiyat_tl", "m2"): parse_number(v, thousands=t))
     for c in ["imar_durumu", "tapu_durumu", "kimden", "ilan_tarihi", "ilan_no"]:
         if c not in df:
             df[c] = None

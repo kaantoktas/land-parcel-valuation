@@ -48,6 +48,12 @@ def build_dataset(raw: pd.DataFrame, store: FeatureStore, pseudonymise_ids: bool
     n0 = len(df)
     df = df.dropna(subset=["latitude", "longitude", "fiyat_tl", "m2"])
     df = df[(df.fiyat_tl > 0) & (df.m2 > 0)]
+    lon0, lat0, lon1, lat1 = load_config()["study_area"]["bbox"]
+    out = ~(df.longitude.between(lon0, lon1) & df.latitude.between(lat0, lat1))
+    if out.any():
+        print(f"[dataset] WARNING {int(out.sum())} listing(s) outside the study area dropped: "
+              f"{df.loc[out, 'ilan_no'].astype(str).tolist()[:20]} (check coordinates / lat-lon order)")
+        df = df[~out]
     # remove gross price outliers (likely typing errors) with a log-IQR rule
     lu = np.log(df.unit_tl_m2)
     q1, q3 = lu.quantile([0.25, 0.75])
@@ -68,6 +74,13 @@ def model_matrix(gdf: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ grid mapping
+def _to_lonlat(x, y):
+    from pyproj import Transformer
+    t = Transformer.from_crs(load_config()["study_area"]["projected_crs"], "EPSG:4326", always_xy=True)
+    lon, lat = t.transform(x, y)
+    return np.asarray(lon), np.asarray(lat)
+
+
 def make_grid(res_m: float | None = None):
     cfg = load_config()
     res_m = res_m or cfg["model"]["grid_resolution_m"]
@@ -94,21 +107,22 @@ def reference_rows(n: int, overrides: dict | None = None) -> pd.DataFrame:
 
 
 def predict_grid(bundle, store: FeatureStore, overrides: dict | None = None, extra_geoms=None,
-                 res_m: float | None = None, tag: str | None = None):
+                 res_m: float | None = None, tag: str | None = None, chunk: int = 150_000):
     """Predict TL/m² for a reference parcel on every grid cell; index = 100 * value / median."""
     cfg = load_config()
     X, Y, inside, transform = make_grid(res_m)
-    to_wgs = gpd.GeoSeries.from_xy(X[inside], Y[inside], crs=cfg["study_area"]["projected_crs"]).to_crs(4326)
-    lon, lat = to_wgs.x.values, to_wgs.y.values
-    spatial = store.compute(lon, lat, extra_geoms)
-    Xm = build_X(reference_rows(len(lon), overrides), spatial)
-    pred = predict_unit(bundle, Xm)
+    lon, lat = _to_lonlat(X[inside], Y[inside])
+    pred = np.empty(len(lon), dtype="float64")
+    for i in range(0, len(lon), chunk):   # chunks keep memory low enough for small hosted servers
+        sl = slice(i, i + chunk)
+        spatial = store.compute(lon[sl], lat[sl], extra_geoms)
+        pred[sl] = predict_unit(bundle, build_X(reference_rows(len(spatial), overrides), spatial))
     value = np.full(X.shape, np.nan, dtype="float32")
     value[inside] = pred
     median = float(np.nanmedian(pred))
     index = (value / median * 100).astype("float32")
     cells = pd.DataFrame({"x": X[inside], "y": Y[inside], "longitude": lon, "latitude": lat,
-                          "pred_tl_m2": pred, "price_index": pred / median * 100})
+                          "pred_tl_m2": pred, "price_index": pred / median * 100}).astype("float32")
     if tag:
         write_grid_tif(value, transform, PREDICTIONS / f"value_grid_{tag}.tif")
         write_grid_tif(index, transform, PREDICTIONS / f"price_index_{tag}.tif")
@@ -127,11 +141,11 @@ def load_grid(version: str):
         if value.shape != X.shape or a.transform != transform:
             return None
     cfg = load_config()
-    to_wgs = gpd.GeoSeries.from_xy(X[inside], Y[inside], crs=cfg["study_area"]["projected_crs"]).to_crs(4326)
+    lon, lat = _to_lonlat(X[inside], Y[inside])
     pred = value[inside].astype(float)
     median = float(np.nanmedian(pred))
-    cells = pd.DataFrame({"x": X[inside], "y": Y[inside], "longitude": to_wgs.x.values, "latitude": to_wgs.y.values,
-                          "pred_tl_m2": pred, "price_index": pred / median * 100})
+    cells = pd.DataFrame({"x": X[inside], "y": Y[inside], "longitude": lon, "latitude": lat,
+                          "pred_tl_m2": pred, "price_index": pred / median * 100}).astype("float32")
     return {"value": value, "index": index, "transform": transform, "median": median, "cells": cells}
 
 
@@ -142,21 +156,24 @@ def write_grid_tif(arr, transform, path):
         dst.write(arr.astype("float32"), 1)
 
 
-def mahalle_index(cells: pd.DataFrame) -> gpd.GeoDataFrame | None:
-    """Median predicted TL/m² per mahalle (if data/features/vectors/mahalle.geojson exists)."""
+def mahalle_index(grid: dict) -> gpd.GeoDataFrame | None:
+    """Median predicted TL/m² per mahalle (data/features/vectors/mahalle.geojson), by rasterising the
+    mahalle polygons onto the prediction grid (light on memory)."""
+    from rasterio.features import rasterize
     p = VECTORS / "mahalle.geojson"
     if not p.exists():
         return None
-    mh = gpd.read_file(p).to_crs(4326)
+    mh = gpd.read_file(p)
     name_col = next((c for c in ("name", "ad", "mahalle", "NAME") if c in mh), mh.columns[0])
-    pts = gpd.GeoDataFrame(cells, geometry=gpd.points_from_xy(cells.longitude, cells.latitude), crs=4326)
-    j = gpd.sjoin(pts, mh[[name_col, "geometry"]], predicate="within")
-    stats = j.groupby(name_col)["pred_tl_m2"].median()
-    med = float(cells.pred_tl_m2.median())
-    mh = mh[[name_col, "geometry"]].rename(columns={name_col: "mahalle"})
-    mh["pred_tl_m2"] = mh.mahalle.map(stats)
-    mh["price_index"] = mh.pred_tl_m2 / med * 100
-    return mh.dropna(subset=["pred_tl_m2"])
+    mh = mh[[name_col, "geometry"]].rename(columns={name_col: "mahalle"}).reset_index(drop=True)
+    value = grid["value"]
+    ids = rasterize(((g, i + 1) for i, g in enumerate(mh.to_crs(load_config()["study_area"]["projected_crs"]).geometry)),
+                    out_shape=value.shape, transform=grid["transform"], fill=0, dtype="int32")
+    ok = (ids > 0) & np.isfinite(value)
+    s = pd.Series(value[ok]).groupby(ids[ok]).median()
+    mh["pred_tl_m2"] = (mh.index + 1).map(s)
+    mh["price_index"] = mh.pred_tl_m2 / grid["median"] * 100
+    return mh.dropna(subset=["pred_tl_m2"]).to_crs(4326)
 
 
 INDEX_BINS = [50, 70, 90, 110, 130, 200]

@@ -104,6 +104,28 @@ def get_grid(version):
     return load_grid(version) or predict_grid(get_bundle(version), get_store(), tag=version)
 
 
+SCENARIO_RES = 2 * CFG["model"]["grid_resolution_m"]
+
+
+@st.cache_data(show_spinner="Preparing the scenario baseline…")
+def get_scenario_base(version):
+    return predict_grid(get_bundle(version), get_store(), res_m=SCENARIO_RES)
+
+
+@st.cache_data(show_spinner="Computing the mahalle index…")
+def get_mahalle(version):
+    return mahalle_index(get_grid(version))
+
+
+def grid_csv_zip(version):
+    import io
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("grid_predictions.csv", get_grid(version)["cells"].round(5).to_csv(index=False))
+    return buf.getvalue()
+
+
 def uploads_stamp():
     p = ROOT / "data" / "uploads"
     return sum(f.stat().st_mtime for f in p.rglob("*") if f.is_file()) if p.exists() else 0
@@ -320,9 +342,10 @@ def page_filter():
 
 def page_scenario():
     st.subheader("🧪 Scenarios: change planning parameters or add facilities")
-    st.write("Results are compared with the baseline map of the current model (reference parcel).")
+    st.write(f"Results are compared with the baseline map of the current model (reference parcel). "
+             f"Scenarios are computed on a {SCENARIO_RES:.0f} m grid so they run in a few seconds.")
     store, b = get_store(), get_bundle(current_version())
-    base = get_grid(current_version())
+    base = get_scenario_base(current_version())
     ref = CFG["model"]["reference_parcel"]
     c1, c2, c3 = st.columns(3)
     emsal = c1.slider("Emsal (KAKS) for the whole area", 0.1, 4.0, float(ref["emsal"]), 0.05)
@@ -357,7 +380,8 @@ def page_scenario():
             geom = Point(float(x), float(y))
             extra.setdefault(f["layer"], []).append(geom.buffer(80) if f["layer"] == "park" else geom)
         with st.spinner("Recomputing features and predicting the grid…"):
-            sc = predict_grid(b, store, overrides={"emsal": emsal, "imar_durumu": imar}, extra_geoms=extra)
+            sc = predict_grid(b, store, overrides={"emsal": emsal, "imar_durumu": imar}, extra_geoms=extra,
+                              res_m=SCENARIO_RES)
             base_ref = base["value"]
             delta = (sc["value"] - base_ref) / base_ref * 100
             lim = float(max(1.0, np.nanpercentile(np.abs(delta), 99)))
@@ -395,7 +419,7 @@ def page_index():
     if unit.startswith("Grid"):
         add_index_overlay(m, g["index"], g["transform"])
     else:
-        mh = mahalle_index(g["cells"])
+        mh = get_mahalle(current_version())
         if mh is None:
             st.info("No mahalle boundaries found (data/features/vectors/mahalle.geojson).")
         else:
@@ -520,10 +544,13 @@ def page_model():
     c1.download_button("Listings + predictions (CSV)", out.round(2).to_csv(index=False), "listing_valuations.csv")
     c1.download_button("Listings + predictions (GeoJSON)", gdf[[*out.columns, "geometry"]].to_json(),
                        "listing_valuations.geojson")
-    c2.download_button("Grid predictions (CSV)", g["cells"].round(3).to_csv(index=False), "grid_predictions.csv")
+    if c2.button("Prepare grid predictions (CSV, zipped)"):
+        st.session_state.grid_csv = grid_csv_zip(current_version())
+    if st.session_state.get("grid_csv"):
+        c2.download_button("Grid predictions (CSV.zip)", st.session_state.grid_csv, "grid_predictions.zip")
     c2.download_button("Value grid TL/m² (GeoTIFF)", _tif_bytes(g["value"], g["transform"]), "value_grid.tif")
     c3.download_button("Price index grid (GeoTIFF)", _tif_bytes(g["index"], g["transform"]), "price_index.tif")
-    mh = mahalle_index(g["cells"])
+    mh = get_mahalle(current_version())
     if mh is not None:
         c3.download_button("Mahalle index (GeoJSON)", mh.to_json(), "mahalle_index.geojson")
 

@@ -20,11 +20,11 @@ December 2026
 
 ## 1. Introduction
 
-Land prices in Türkiye are published mostly as asking prices on real-estate portals. Buyers, appraisers, municipalities and planners have no simple, transparent tool for judging whether an asking price is reasonable at a given location. This project builds a GIS and machine-learning system that estimates unit land value (TL/m²) in **[TODO: ilçe, il]**, maps it on a 30 m grid as a price index, and serves the model through a standalone web GIS decision-support application.
+Land prices in Türkiye are published mostly as asking prices on real-estate portals. Buyers, appraisers, municipalities and planners have no simple, transparent tool for judging whether an asking price is reasonable at a given location. This project builds a GIS and machine-learning system that estimates unit land value (TL/m²) in İnegöl district (Bursa), maps it on a 30 m grid as a price index, and serves the model through a standalone web GIS decision-support application.
 
 ## 2. Study area
 
-**[TODO]** Location, population, area (km²), main land-use characteristics, and why the area was chosen (number of available "Satılık Arsa" listings).
+İnegöl is a district of Bursa province in north-western Türkiye (1,131 km²; the town has about 280,000 inhabitants according to OSM). It lies on a fertile plain at about 300 m, surrounded by mountains, and is known for its furniture industry and organised industrial zones (OSB). Rapid urban growth makes it an active land market with many "Satılık Arsa" listings. **[TODO: add the latest TÜİK population figure, and the number of listings available during collection]**
 Figure 1: Sentinel-2 L2A true-colour image of the study area, dated **[TODO: YYYY-MM-DD]**, produced with `gee/01_sentinel2_rgb.js`.
 
 ## 3. Data
@@ -43,13 +43,13 @@ See `data_dictionary.md` for the source, date and resolution of every feature.
 |---|---|---|
 | Ad details | imar durumu, emsal, gabari, area, tapu durumu, seller type | listings |
 | Remote sensing (mean within 100 m) | NDVI, NDBI, MNDWI, VIIRS night lights, elevation, slope, built-up share, built-up change 2000–2020, land cover | GEE: Sentinel-2 SR, VIIRS DNB, SRTM, ESA WorldCover, JRC GHSL |
-| Accessibility | distance to city centre, main roads, public transport, schools, hospitals, parks, river/water | OpenStreetMap (Overpass, **[TODO date]**) |
+| Accessibility | distance to city centre, main roads, public transport, schools, hospitals, parks, river/water | OpenStreetMap (Overpass, 18 December 2026) |
 
 ## 4. Pre-processing and dataset preparation
 
 1. Cleaning and harmonisation of the text fields (`src/landval/schema.py`): Turkish number formats; "Belirtilmemiş" becomes missing; imar and tapu categories are standardised.
 2. Removal of invalid rows and gross unit-price outliers, using 3 × IQR on log TL/m². **[TODO: n removed]**
-3. Projection to UTM 36N (EPSG:32636). Rasters are sampled as focal means in a 100 m disk, and distances to the nearest OSM feature are computed with an STR-tree (`src/landval/features.py`).
+3. Projection to UTM 35N (EPSG:32635). Rasters are sampled as focal means in a 100 m disk, and distances to the nearest OSM feature are computed with an STR-tree (`src/landval/features.py`).
 4. Outputs: `value_points.gpkg/.shp/.geojson/.csv`, `regression_dataset.csv` (ilan_no, latitude, longitude, x, y, unit_tl_m2 and 32 feature columns), and `data_dictionary.md`.
 
 ### 4.1 Spatial autocorrelation

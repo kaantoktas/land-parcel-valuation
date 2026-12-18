@@ -13,11 +13,11 @@ project:
   zenodo_doi: "10.5281/zenodo.XXXXXXX"
 
 study_area:
-  # TODO: your ilçe. Boundary file: data/features/vectors/study_area.geojson
-  name: "Karabük Merkez (placeholder)"
-  bbox: [32.56, 41.15, 32.72, 41.25]   # lon_min, lat_min, lon_max, lat_max (WGS84)
-  city_centre: [32.6266, 41.2061]       # lon, lat
-  projected_crs: "EPSG:32636"           # UTM zone 36N (use 35N = EPSG:32635 west of 30°E)
+  # Boundary: data/features/vectors/study_area.geojson (OSM relation 1273938)
+  name: "İnegöl, Bursa"
+  bbox: [29.23, 39.82, 29.81, 40.22]    # lon_min, lat_min, lon_max, lat_max (WGS84), district + margin
+  city_centre: [29.5097, 40.0800]       # lon, lat: İnegöl town centre (OSM place=town node)
+  projected_crs: "EPSG:32635"           # UTM zone 35N
   listing_collection_period: "YYYY-MM-DD to YYYY-MM-DD"   # TODO
   sentinel2_image_date: "YYYY-MM-DD"                      # TODO: from gee/01_sentinel2_rgb.js
 

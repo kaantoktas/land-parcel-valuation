@@ -79,7 +79,7 @@ class FeatureStore:
                 arr = np.where(den > 0.5, num / np.maximum(den, 1e-9), np.nan)
         else:
             arr = np.where(valid, arr, np.nan)
-        return _Raster(arr, transform, crs, Transformer.from_crs("EPSG:4326", crs, always_xy=True))
+        return _Raster(arr.astype("float32"), transform, crs, Transformer.from_crs("EPSG:4326", crs, always_xy=True))
 
     def vector_files(self, name: str) -> list:
         base = VECTORS / self.cfg["features"]["vectors"][name]
@@ -110,14 +110,20 @@ class FeatureStore:
         return out
 
     def _nearest_distance(self, name: str, pts, extra=None) -> np.ndarray:
-        d = np.full(len(pts), np.nan)
-        if len(self.vectors[name]):
-            _, dist = self.trees[name].query_nearest(pts, return_distance=True, all_matches=False)
-            d = np.asarray(dist, dtype=float)
+        d = np.full(len(pts), np.inf)
+        trees = [self.trees[name]] if len(self.vectors[name]) else []
         if extra is not None and len(extra):
-            tree = STRtree(np.asarray(extra))
-            _, d2 = tree.query_nearest(pts, return_distance=True, all_matches=False)
-            d = np.fmin(d, np.asarray(d2, dtype=float))
+            trees.append(STRtree(np.asarray(extra)))
+        for tree in trees:
+            # results are (input index, tree index) pairs; place them by input index (an input can be
+            # missing, e.g. a point lying exactly on a feature boundary in some GEOS versions, or repeated on ties)
+            idx, dist = tree.query_nearest(pts, return_distance=True, all_matches=False)
+            np.minimum.at(d, idx[0], np.asarray(dist, dtype=float))
+            missing = np.isinf(d)
+            if missing.any():   # fall back to an exact distance computation for those points
+                geoms = tree.geometries
+                d[missing] = [min(p.distance(g) for g in geoms) for p in pts[missing]]
+        d[np.isinf(d)] = np.nan
         return d
 
     def compute(self, lon, lat, extra_geoms: dict | None = None) -> pd.DataFrame:

@@ -3,7 +3,7 @@
   "versions": [
     {
       "version": "v1",
-      "created": "2026-12-18 16:34",
+      "created": "2026-12-18 16:59",
       "model": "XGBoost",
       "params": {
         "n_estimators": 800,
@@ -15,11 +15,11 @@
       },
       "n_train": 320,
       "note": "initial training (scripts/03_train_models.py)",
-      "cv_r2": 0.8711172233943238,
-      "cv_rmse": 2628.925172642058,
-      "cv_mae": 1303.3181076466174,
-      "cv_r2_fold_sd": 0.03475700872242073,
-      "cv_rmse_fold_sd": 542.1550295830303
+      "cv_r2": 0.9002225816207181,
+      "cv_rmse": 4587.748888002587,
+      "cv_mae": 1791.627008165561,
+      "cv_r2_fold_sd": 0.03496246558310692,
+      "cv_rmse_fold_sd": 2149.127141656499
     }
   ]
 }

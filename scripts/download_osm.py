@@ -35,9 +35,13 @@ LAYERS = {
 def overpass(queries, bbox):
     s, w, n, e = bbox[1], bbox[0], bbox[3], bbox[2]
     q = "[out:json][timeout:180];(" + "".join(f"{x}({s},{w},{n},{e});" for x in queries) + ");out geom;"
-    r = requests.post(URL, data={"data": q}, headers=HEADERS, timeout=240)
+    for attempt in range(6):   # the public server rate-limits: back off and retry
+        r = requests.post(URL, data={"data": q}, headers=HEADERS, timeout=300)
+        if r.status_code == 200:
+            return r.json()["elements"]
+        print(f"  Overpass HTTP {r.status_code}, retrying in {30 * (attempt + 1)} s")
+        time.sleep(30 * (attempt + 1))
     r.raise_for_status()
-    return r.json()["elements"]
 
 
 def to_geom(el):

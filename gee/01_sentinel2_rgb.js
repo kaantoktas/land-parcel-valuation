@@ -2,8 +2,8 @@
  * Step 1: show a recent Sentinel-2 RGB image of the study area and annotate its date.
  * Edit ILCE / IL below. Take a screenshot of the map + console output for the report.
  ****/
-var IL = 'Karabuk';           // province name as in FAO GAUL (no Turkish characters)
-var ILCE = 'Karabuk';         // district name (ADM2_NAME)
+var IL = 'Bursa';             // province name as in FAO GAUL (no Turkish characters)
+var ILCE = 'Inegol';          // district name (ADM2_NAME)
 
 var districts = ee.FeatureCollection('FAO/GAUL/2015/level2')
   .filter(ee.Filter.eq('ADM0_NAME', 'Turkey'))
@@ -39,4 +39,4 @@ date.evaluate(function (d) {
 Export.table.toDrive({collection: aoi, description: 'study_area', fileFormat: 'GeoJSON'});
 // Export the RGB quick-look (optional, for the report)
 Export.image.toDrive({image: img.select(['B4', 'B3', 'B2']).clip(aoi), description: 's2_rgb', region: aoi.geometry(),
-                      scale: 10, crs: 'EPSG:32636', maxPixels: 1e10});
+                      scale: 10, crs: 'EPSG:32635', maxPixels: 1e10});

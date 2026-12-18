@@ -29,10 +29,10 @@ def to_wgs84(arr, transform):
 
 def rgba_classes(arr, bins=INDEX_BINS, colors=INDEX_COLORS, alpha=0.75):
     idx = np.digitize(np.nan_to_num(arr, nan=-1), bins)
-    lut = np.array([to_rgba(c, alpha) for c in colors])
+    lut = (np.array([to_rgba(c, alpha) for c in colors]) * 255).astype("uint8")
     rgba = lut[idx]
     rgba[np.isnan(arr)] = 0
-    return (rgba * 255).astype("uint8")
+    return rgba
 
 
 def rgba_continuous(arr, vmin, vmax, cmap="magma", alpha=0.75):
