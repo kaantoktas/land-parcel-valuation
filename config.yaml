@@ -5,14 +5,11 @@ project:
   title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
   course: "CME434 Geographic Information Systems, Karabük University"
   supervisor: "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
-  # TODO: replace with real names and student numbers
   members:
-    - {name: "Student Name 1", number: "0000000001"}
-    - {name: "Student Name 2", number: "0000000002"}
-    - {name: "Student Name 3", number: "0000000003"}
-    - {name: "Student Name 4", number: "0000000004"}
+    - {name: "Kaan Toktaş", number: "2210213069"}
+    - {name: "Enes Demirtekin", number: "2210213016"}
   github_url: "https://github.com/kaantoktas/land-parcel-valuation"
-  app_url: "https://YOUR-APP.streamlit.app"
+  app_url: "https://land-parcel-valuation-rdftus45lhk9rewmvlwtoo.streamlit.app"
   zenodo_doi: "10.5281/zenodo.XXXXXXX"
 
 study_area:

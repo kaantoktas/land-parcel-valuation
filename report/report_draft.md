@@ -5,14 +5,12 @@ Department of Computer Engineering, Karabük University
 
 | Group member | Student number |
 |---|---|
-| Student Name 1 | 0000000001 |
-| Student Name 2 | 0000000002 |
-| Student Name 3 | 0000000003 |
-| Student Name 4 | 0000000004 |
+| Kaan Toktaş | 2210213069 |
+| Enes Demirtekin | 2210213016 |
 
 **Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
-GitHub: https://github.com/kaantoktas/land-parcel-valuation · Zenodo DOI: 10.5281/zenodo.XXXXXXX · Hosted system: https://YOUR-APP.streamlit.app
+GitHub: https://github.com/kaantoktas/land-parcel-valuation · Zenodo DOI: 10.5281/zenodo.XXXXXXX · Hosted system: https://land-parcel-valuation-rdftus45lhk9rewmvlwtoo.streamlit.app
 
 December 2026
 

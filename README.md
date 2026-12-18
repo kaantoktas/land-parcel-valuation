@@ -1,19 +1,18 @@
 # A GIS and ML-Based Land Parcel Valuation System for Decision Support
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://land-parcel-valuation-rdftus45lhk9rewmvlwtoo.streamlit.app)
 
 **Course:** CME434 Geographic Information Systems, Department of Computer Engineering, Karabük University
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
 
 | Group member | Student number |
 |---|---|
-| Student Name 1 | 0000000001 |
-| Student Name 2 | 0000000002 |
-| Student Name 3 | 0000000003 |
-| Student Name 4 | 0000000004 |
+| Kaan Toktaş | 2210213069 |
+| Enes Demirtekin | 2210213016 |
 
-**Hosted web GIS application:** https://YOUR-APP.streamlit.app
+**Hosted web GIS application:** https://land-parcel-valuation-rdftus45lhk9rewmvlwtoo.streamlit.app
+**GitHub repository:** https://github.com/kaantoktas/land-parcel-valuation
 **Zenodo DOI:** https://doi.org/10.5281/zenodo.XXXXXXX
 **Study area:** İLÇE, İL. Listings collected YYYY-MM-DD to YYYY-MM-DD; Sentinel-2 image date YYYY-MM-DD.
 

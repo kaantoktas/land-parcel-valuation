@@ -3,15 +3,33 @@
   "upload_type": "software",
   "description": "GIS and machine-learning land value (TL/m²) estimation for a study area in Türkiye, with spatial block cross-validation, SHAP explanation, 30 m land value / price index maps and a standalone web GIS decision-support application. CME434 Geographic Information Systems, Department of Computer Engineering, Karabük University. Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.",
   "creators": [
-    {"name": "Surname1, Name1", "affiliation": "Karabük University"},
-    {"name": "Surname2, Name2", "affiliation": "Karabük University"},
-    {"name": "Surname3, Name3", "affiliation": "Karabük University"},
-    {"name": "Surname4, Name4", "affiliation": "Karabük University"}
+    {
+      "name": "Toktaş, Kaan",
+      "affiliation": "Karabük University"
+    },
+    {
+      "name": "Demirtekin, Enes",
+      "affiliation": "Karabük University"
+    }
   ],
   "contributors": [
-    {"name": "Abujayyab, Sohaib K. M.", "affiliation": "Karabük University", "type": "Supervisor"}
+    {
+      "name": "Abujayyab, Sohaib K. M.",
+      "affiliation": "Karabük University",
+      "type": "Supervisor"
+    }
   ],
   "notes": "Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab",
-  "keywords": ["GIS", "land valuation", "machine learning", "XGBoost", "SHAP", "spatial cross-validation", "Google Earth Engine", "OpenStreetMap", "Türkiye"],
+  "keywords": [
+    "GIS",
+    "land valuation",
+    "machine learning",
+    "XGBoost",
+    "SHAP",
+    "spatial cross-validation",
+    "Google Earth Engine",
+    "OpenStreetMap",
+    "Türkiye"
+  ],
   "license": "MIT"
 }
