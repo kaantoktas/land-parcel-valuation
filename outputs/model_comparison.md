@@ -1,0 +1,5 @@
+| Model        |   R² (spatial CV) |   RMSE (TL/m²) |   MAE (TL/m²) |   R² fold SD | Best parameters                                                                                                                |
+|:-------------|------------------:|---------------:|--------------:|-------------:|:-------------------------------------------------------------------------------------------------------------------------------|
+| XGBoost      |             0.871 |       2628.925 |      1303.318 |        0.035 | {"n_estimators": 800, "learning_rate": 0.02, "max_depth": 3, "subsample": 0.7, "colsample_bytree": 0.7, "min_child_weight": 3} |
+| LightGBM     |             0.847 |       2863.576 |      1453.322 |        0.052 | {"n_estimators": 300, "learning_rate": 0.1, "num_leaves": 31, "min_child_samples": 20}                                         |
+| RandomForest |             0.781 |       3426.304 |      1713.141 |        0.068 | {"n_estimators": 300, "max_depth": null, "min_samples_leaf": 1, "max_features": 1.0}                                           |

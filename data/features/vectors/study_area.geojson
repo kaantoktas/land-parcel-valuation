@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "study_area",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Karabük Merkez (placeholder) (SYNTHETIC boundary)", "source": "SYNTHETIC demo layer" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 32.567096932747852, 41.158134055907254 ], [ 32.702531379760934, 41.154059441345218 ], [ 32.716607834423279, 41.206356663887313 ], [ 32.709278058213329, 41.245469509546965 ], [ 32.626361934931786, 41.247932649620594 ], [ 32.570145618010955, 41.238728677500013 ], [ 32.563222129817909, 41.203174700957149 ], [ 32.567096932747852, 41.158134055907254 ] ] ] } }
+]
+}

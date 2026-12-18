@@ -1,0 +1,158 @@
+"""End-to-end steps shared by the scripts and the web application."""
+from __future__ import annotations
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import rasterio
+from rasterio.transform import from_origin
+from shapely import contains_xy
+from shapely.geometry import box
+
+from .config import PREDICTIONS, PROCESSED, VECTORS, load_config
+from .features import SPATIAL_FEATURES, FeatureStore
+from .model import build_X, predict_unit
+from .schema import clean_listings
+
+PUBLIC_COLS = ["ilan_no", "ilan_tarihi", "latitude", "longitude", "x", "y", "fiyat_tl", "m2",
+               "imar_durumu", "emsal", "gabari", "tapu_durumu", "kimden", "unit_tl_m2"]
+
+
+def study_area(crs=None) -> gpd.GeoDataFrame:
+    p = VECTORS / "study_area.geojson"
+    if p.exists():
+        g = gpd.read_file(p)
+    else:
+        g = gpd.GeoDataFrame(geometry=[box(*load_config()["study_area"]["bbox"])], crs="EPSG:4326")
+    return g.to_crs(crs) if crs else g
+
+
+def pseudonymise(df: pd.DataFrame) -> pd.DataFrame:
+    """Replace the real İlan No with a stable pseudonymous id (L0001…) and drop URLs.
+
+    The mapping real İlan No + URL -> id is written to data/private/ (git-ignored) for the
+    private report appendix."""
+    df = df.reset_index(drop=True).copy()
+    if "url" in df or df["ilan_no"].notna().any():
+        mapping = pd.DataFrame({"ilan_no": [f"L{i + 1:04d}" for i in range(len(df))],
+                                "real_ilan_no": df.get("ilan_no"), "url": df.get("url")})
+        (PROCESSED.parent / "private").mkdir(exist_ok=True)
+        mapping.to_csv(PROCESSED.parent / "private" / "listing_id_mapping_PRIVATE.csv", index=False)
+    df["ilan_no"] = [f"L{i + 1:04d}" for i in range(len(df))]
+    return df.drop(columns=[c for c in ("url",) if c in df])
+
+
+def build_dataset(raw: pd.DataFrame, store: FeatureStore, pseudonymise_ids: bool = True) -> gpd.GeoDataFrame:
+    """Clean listings, drop invalid rows and outliers, join all features. One row = one parcel."""
+    df = clean_listings(raw)
+    n0 = len(df)
+    df = df.dropna(subset=["latitude", "longitude", "fiyat_tl", "m2"])
+    df = df[(df.fiyat_tl > 0) & (df.m2 > 0)]
+    # remove gross price outliers (likely typing errors) with a log-IQR rule
+    lu = np.log(df.unit_tl_m2)
+    q1, q3 = lu.quantile([0.25, 0.75])
+    df = df[(lu >= q1 - 3 * (q3 - q1)) & (lu <= q3 + 3 * (q3 - q1))]
+    df = df.drop_duplicates(subset=["latitude", "longitude", "fiyat_tl", "m2"])
+    print(f"[dataset] {n0} raw listings -> {len(df)} after cleaning")
+    if pseudonymise_ids:
+        df = pseudonymise(df)
+    x, y = store.project(df.longitude.values, df.latitude.values)
+    df["x"], df["y"] = np.round(x, 2), np.round(y, 2)
+    spatial = store.compute(df.longitude.values, df.latitude.values)
+    out = pd.concat([df.reset_index(drop=True)[[c for c in PUBLIC_COLS if c in df]], spatial], axis=1)
+    return gpd.GeoDataFrame(out, geometry=gpd.points_from_xy(out.longitude, out.latitude), crs="EPSG:4326")
+
+
+def model_matrix(gdf: pd.DataFrame) -> pd.DataFrame:
+    return build_X(gdf, gdf[SPATIAL_FEATURES])
+
+
+# ------------------------------------------------------------------ grid mapping
+def make_grid(res_m: float | None = None):
+    cfg = load_config()
+    res_m = res_m or cfg["model"]["grid_resolution_m"]
+    sa = study_area(cfg["study_area"]["projected_crs"])
+    geom = sa.union_all()
+    minx, miny, maxx, maxy = geom.bounds
+    minx, miny = np.floor(minx / res_m) * res_m, np.floor(miny / res_m) * res_m
+    nx, ny = int(np.ceil((maxx - minx) / res_m)), int(np.ceil((maxy - miny) / res_m))
+    xs = minx + (np.arange(nx) + 0.5) * res_m
+    ys = miny + ny * res_m - (np.arange(ny) + 0.5) * res_m   # top -> bottom
+    X, Y = np.meshgrid(xs, ys)
+    inside = contains_xy(geom, X, Y)
+    transform = from_origin(minx, miny + ny * res_m, res_m, res_m)
+    return X, Y, inside, transform
+
+
+def reference_rows(n: int, overrides: dict | None = None) -> pd.DataFrame:
+    ref = dict(load_config()["model"]["reference_parcel"])
+    ref.update(overrides or {})
+    d = pd.DataFrame({"m2": [ref["area_m2"]] * n, "emsal": ref["emsal"], "gabari": ref["gabari"],
+                      "imar_durumu": ref["imar_durumu"], "tapu_durumu": ref["tapu_durumu"],
+                      "kimden": "Emlak Ofisinden"})
+    return d
+
+
+def predict_grid(bundle, store: FeatureStore, overrides: dict | None = None, extra_geoms=None,
+                 res_m: float | None = None, tag: str | None = None):
+    """Predict TL/m² for a reference parcel on every grid cell; index = 100 * value / median."""
+    cfg = load_config()
+    X, Y, inside, transform = make_grid(res_m)
+    to_wgs = gpd.GeoSeries.from_xy(X[inside], Y[inside], crs=cfg["study_area"]["projected_crs"]).to_crs(4326)
+    lon, lat = to_wgs.x.values, to_wgs.y.values
+    spatial = store.compute(lon, lat, extra_geoms)
+    Xm = build_X(reference_rows(len(lon), overrides), spatial)
+    pred = predict_unit(bundle, Xm)
+    value = np.full(X.shape, np.nan, dtype="float32")
+    value[inside] = pred
+    median = float(np.nanmedian(pred))
+    index = (value / median * 100).astype("float32")
+    cells = pd.DataFrame({"x": X[inside], "y": Y[inside], "longitude": lon, "latitude": lat,
+                          "pred_tl_m2": pred, "price_index": pred / median * 100})
+    if tag:
+        write_grid_tif(value, transform, PREDICTIONS / f"value_grid_{tag}.tif")
+        write_grid_tif(index, transform, PREDICTIONS / f"price_index_{tag}.tif")
+        cells.round(3).to_csv(PREDICTIONS / f"grid_predictions_{tag}.csv", index=False)
+    return {"value": value, "index": index, "transform": transform, "median": median, "cells": cells}
+
+
+def write_grid_tif(arr, transform, path):
+    crs = load_config()["study_area"]["projected_crs"]
+    with rasterio.open(path, "w", driver="GTiff", height=arr.shape[0], width=arr.shape[1], count=1,
+                       dtype="float32", crs=crs, transform=transform, nodata=np.nan, compress="deflate") as dst:
+        dst.write(arr.astype("float32"), 1)
+
+
+def mahalle_index(cells: pd.DataFrame) -> gpd.GeoDataFrame | None:
+    """Median predicted TL/m² per mahalle (if data/features/vectors/mahalle.geojson exists)."""
+    p = VECTORS / "mahalle.geojson"
+    if not p.exists():
+        return None
+    mh = gpd.read_file(p).to_crs(4326)
+    name_col = next((c for c in ("name", "ad", "mahalle", "NAME") if c in mh), mh.columns[0])
+    pts = gpd.GeoDataFrame(cells, geometry=gpd.points_from_xy(cells.longitude, cells.latitude), crs=4326)
+    j = gpd.sjoin(pts, mh[[name_col, "geometry"]], predicate="within")
+    stats = j.groupby(name_col)["pred_tl_m2"].median()
+    med = float(cells.pred_tl_m2.median())
+    mh = mh[[name_col, "geometry"]].rename(columns={name_col: "mahalle"})
+    mh["pred_tl_m2"] = mh.mahalle.map(stats)
+    mh["price_index"] = mh.pred_tl_m2 / med * 100
+    return mh.dropna(subset=["pred_tl_m2"])
+
+
+INDEX_BINS = [50, 70, 90, 110, 130, 200]
+INDEX_LABELS = ["Very low (<50)", "Low (50–70)", "Below avg. (70–90)", "Average (90–110)",
+                "Above avg. (110–130)", "High (130–200)", "Very high (>200)"]
+INDEX_COLORS = ["#1a9850", "#66bd63", "#d9ef8b", "#ffffbf", "#fee08b", "#f46d43", "#a50026"]
+
+
+def value_class(pred_index) -> np.ndarray:
+    """Value class from the price index (study-area median = 100)."""
+    return np.array(INDEX_LABELS, dtype=object)[np.digitize(np.asarray(pred_index, float), INDEX_BINS)]
+
+
+def fair_price_label(asking_unit, predicted_unit, band: float | None = None):
+    band = band if band is not None else load_config()["model"]["fair_band"]
+    diff = (np.asarray(asking_unit) - np.asarray(predicted_unit)) / np.asarray(predicted_unit)
+    lab = np.where(diff < -band, "Underpriced", np.where(diff > band, "Overpriced", "Fair"))
+    return lab, diff

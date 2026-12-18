@@ -1,0 +1,321 @@
+ilan_no,ilan_tarihi,url,imar_durumu,m2,fiyat_tl,emsal,gabari,tapu_durumu,kimden,latitude,longitude
+DEMO100000,11.11.2026,https://example.invalid/SYNTHETIC/0,Tarla,7786,3320000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.1956,32.600501
+DEMO100001,19.11.2026,https://example.invalid/SYNTHETIC/1,Bağ & Bahçe,545,481000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.204739,32.590339
+DEMO100002,06.11.2026,https://example.invalid/SYNTHETIC/2,Konut,422,2418000,2.0,12.0,Hisseli Tapu,Sahibinden,41.21119,32.592233
+DEMO100003,19.10.2026,https://example.invalid/SYNTHETIC/3,Ticari + Konut,775,18728000,3.0,18.5,Hisseli Tapu,Sahibinden,41.21384,32.621084
+DEMO100004,27.10.2026,https://example.invalid/SYNTHETIC/4,Konut,602,1129000,0.6,7.0,Müstakil Tapulu,İnşaat Firmasından,41.242625,32.614862
+DEMO100005,29.11.2026,https://example.invalid/SYNTHETIC/5,Sanayi,1038,4156000,0.6,6.5,Hisseli Tapu,Emlak Ofisinden,41.192396,32.640832
+DEMO100006,05.11.2026,https://example.invalid/SYNTHETIC/6,Konut,1638,18537000,1.0,10.5,Hisseli Tapu,Sahibinden,41.214157,32.621281
+DEMO100007,13.10.2026,https://example.invalid/SYNTHETIC/7,Sanayi,364,510000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.178301,32.660457
+DEMO100008,17.10.2026,https://example.invalid/SYNTHETIC/8,Konut,1043,12871000,1.5,10.0,Müstakil Tapulu,Emlak Ofisinden,41.220817,32.627193
+DEMO100009,09.11.2026,https://example.invalid/SYNTHETIC/9,Sanayi,504,1280000,1.0,6.5,Müstakil Tapulu,Sahibinden,41.19927,32.66038
+DEMO100010,11.11.2026,https://example.invalid/SYNTHETIC/10,Villa,911,1113000,0.3,6.5,Hisseli Tapu,Emlak Ofisinden,41.174408,32.609395
+DEMO100011,24.11.2026,https://example.invalid/SYNTHETIC/11,Bağ & Bahçe,170,142000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.221415,32.632672
+DEMO100012,04.11.2026,https://example.invalid/SYNTHETIC/12,Bağ & Bahçe,1026,2571000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.208441,32.620338
+DEMO100013,16.11.2026,https://example.invalid/SYNTHETIC/13,Ticari + Konut,475,3619000,2.5,19.5,Kat İrtifakı,Sahibinden,41.23466,32.619401
+DEMO100014,19.10.2026,https://example.invalid/SYNTHETIC/14,Konut,304,4574000,2.0,13.0,Müstakil Tapulu,Sahibinden,41.197517,32.648272
+DEMO100015,23.10.2026,https://example.invalid/SYNTHETIC/15,Ticari,1431,23738000,3.0,17.5,Müstakil Tapulu,Sahibinden,41.219773,32.610687
+DEMO100016,03.11.2026,https://example.invalid/SYNTHETIC/16,Tarla,3951,4064000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.212032,32.613899
+DEMO100017,02.11.2026,https://example.invalid/SYNTHETIC/17,Ticari + Konut,372,8843000,2.5,16.0,Kat İrtifakı,Emlak Ofisinden,41.19496,32.640431
+DEMO100018,03.11.2026,https://example.invalid/SYNTHETIC/18,Konut,1134,2329000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.194912,32.575872
+DEMO100019,09.10.2026,https://example.invalid/SYNTHETIC/19,Konut,130,709000,0.3,6.5,Hisseli Tapu,Sahibinden,41.226082,32.608297
+DEMO100020,28.11.2026,https://example.invalid/SYNTHETIC/20,Ticari + Konut,270,2510000,1.5,11.5,Müstakil Tapulu,Emlak Ofisinden,41.215688,32.640779
+DEMO100021,09.11.2026,https://example.invalid/SYNTHETIC/21,Konut,273,486000,2.5,19.5,Müstakil Tapulu,Sahibinden,41.242899,32.66558
+DEMO100022,12.11.2026,https://example.invalid/SYNTHETIC/22,Tarla,699,130000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.16105,32.612409
+DEMO100023,19.10.2026,https://example.invalid/SYNTHETIC/23,Konut,1286,23363000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.202407,32.626256
+DEMO100024,21.11.2026,https://example.invalid/SYNTHETIC/24,Tarla,2410,2575000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.198035,32.640333
+DEMO100025,19.10.2026,https://example.invalid/SYNTHETIC/25,Konut,642,1066000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.200505,32.668878
+DEMO100026,04.10.2026,https://example.invalid/SYNTHETIC/26,Konut,316,6695000,2.0,13.0,Zilliyet,Sahibinden,41.193454,32.632954
+DEMO100027,24.11.2026,https://example.invalid/SYNTHETIC/27,Konut,2941,3803000,2.5,16.5,Hisseli Tapu,Emlak Ofisinden,41.165622,32.596015
+DEMO100028,06.10.2026,https://example.invalid/SYNTHETIC/28,Ticari + Konut,122,973000,3.0,17.5,Hisseli Tapu,Emlak Ofisinden,41.223875,32.630491
+DEMO100029,05.10.2026,https://example.invalid/SYNTHETIC/29,Bağ & Bahçe,489,316000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.192132,32.662523
+DEMO100030,29.10.2026,https://example.invalid/SYNTHETIC/30,Sanayi,495,1358000,1.0,6.5,Müstakil Tapulu,Emlak Ofisinden,41.208682,32.596952
+DEMO100031,11.10.2026,https://example.invalid/SYNTHETIC/31,Villa,370,2589000,0.4,6.5,Hisseli Tapu,Emlak Ofisinden,41.199492,32.639988
+DEMO100032,10.10.2026,https://example.invalid/SYNTHETIC/32,Tarla,20511,1926000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.177016,32.691176
+DEMO100033,25.10.2026,https://example.invalid/SYNTHETIC/33,Tarla,5808,2390000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.230819,32.61064
+DEMO100034,16.10.2026,https://example.invalid/SYNTHETIC/34,Ticari,1008,9618000,2.0,11.0,Müstakil Tapulu,İnşaat Firmasından,41.184945,32.608727
+DEMO100035,16.11.2026,https://example.invalid/SYNTHETIC/35,Tarla,3032,1415000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.218255,32.654846
+DEMO100036,01.10.2026,https://example.invalid/SYNTHETIC/36,Sanayi,379,331000,0.6,6.5,Zilliyet,Emlak Ofisinden,41.165979,32.664453
+DEMO100037,22.10.2026,https://example.invalid/SYNTHETIC/37,Ticari + Konut,758,9007000,1.5,11.0,Hisseli Tapu,Sahibinden,41.2033,32.639816
+DEMO100038,18.10.2026,https://example.invalid/SYNTHETIC/38,Konut,661,3138000,1.5,8.0,Müstakil Tapulu,Sahibinden,41.23396,32.617031
+DEMO100039,25.10.2026,https://example.invalid/SYNTHETIC/39,Konut,869,15061000,0.6,6.5,Hisseli Tapu,Sahibinden,41.202548,32.627401
+DEMO100040,24.11.2026,https://example.invalid/SYNTHETIC/40,Tarla,3186,3676000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.216437,32.623754
+DEMO100041,14.11.2026,https://example.invalid/SYNTHETIC/41,Bağ & Bahçe,487,372000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.217466,32.641814
+DEMO100042,20.11.2026,https://example.invalid/SYNTHETIC/42,Tarla,2615,830000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.192571,32.604981
+DEMO100043,25.11.2026,https://example.invalid/SYNTHETIC/43,Villa,1416,5113000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.220155,32.644427
+DEMO100044,16.11.2026,https://example.invalid/SYNTHETIC/44,Sanayi,220,536000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.177371,32.631543
+DEMO100045,17.11.2026,https://example.invalid/SYNTHETIC/45,Konut,527,4670000,1.0,8.0,Zilliyet,Emlak Ofisinden,41.217673,32.63255
+DEMO100046,18.10.2026,https://example.invalid/SYNTHETIC/46,Tarla,2022,518000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.223592,32.666293
+DEMO100047,30.10.2026,https://example.invalid/SYNTHETIC/47,Ticari,258,7988000,3.0,18.5,Müstakil Tapulu,İnşaat Firmasından,41.205918,32.635169
+DEMO100048,09.10.2026,https://example.invalid/SYNTHETIC/48,Bağ & Bahçe,872,198000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.171392,32.593281
+DEMO100049,07.11.2026,https://example.invalid/SYNTHETIC/49,Tarla,7692,2311000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.222978,32.67042
+DEMO100050,29.11.2026,https://example.invalid/SYNTHETIC/50,Konut,346,1291000,1.5,10.5,Hisseli Tapu,İnşaat Firmasından,41.191204,32.595335
+DEMO100051,23.10.2026,https://example.invalid/SYNTHETIC/51,Bağ & Bahçe,334,285000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.22247,32.631343
+DEMO100052,17.10.2026,https://example.invalid/SYNTHETIC/52,Tarla,2872,1010000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.234328,32.634695
+DEMO100053,01.11.2026,https://example.invalid/SYNTHETIC/53,Konut,736,3100000,1.0,6.5,Müstakil Tapulu,Emlak Ofisinden,41.185048,32.615322
+DEMO100054,06.10.2026,https://example.invalid/SYNTHETIC/54,Konut,708,3968000,2.5,18.0,Müstakil Tapulu,Emlak Ofisinden,41.189696,32.659071
+DEMO100055,30.10.2026,https://example.invalid/SYNTHETIC/55,Konut,1134,2137000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.228469,32.571781
+DEMO100056,05.11.2026,https://example.invalid/SYNTHETIC/56,Tarla,1460,339000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.182052,32.611098
+DEMO100057,22.10.2026,https://example.invalid/SYNTHETIC/57,Tarla,5883,2794000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.218002,32.636504
+DEMO100058,01.11.2026,https://example.invalid/SYNTHETIC/58,Sanayi,222,1545000,0.6,7.5,Hisseli Tapu,İnşaat Firmasından,41.215377,32.624197
+DEMO100059,02.11.2026,https://example.invalid/SYNTHETIC/59,Ticari,401,5244000,2.0,11.5,Müstakil Tapulu,Emlak Ofisinden,41.216143,32.647366
+DEMO100060,31.10.2026,https://example.invalid/SYNTHETIC/60,Ticari + Konut,773,2037000,1.5,11.0,Müstakil Tapulu,Emlak Ofisinden,41.176986,32.671139
+DEMO100061,06.10.2026,https://example.invalid/SYNTHETIC/61,Konut,427,4681000,1.5,9.5,Müstakil Tapulu,Sahibinden,41.217573,32.619738
+DEMO100062,16.10.2026,https://example.invalid/SYNTHETIC/62,Konut,522,3986000,1.5,10.0,Müstakil Tapulu,Sahibinden,41.189203,32.634402
+DEMO100063,28.10.2026,https://example.invalid/SYNTHETIC/63,Konut,669,2506000,0.3,6.5,Müstakil Tapulu,Sahibinden,41.185285,32.653258
+DEMO100064,01.10.2026,https://example.invalid/SYNTHETIC/64,Tarla,877,241000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.201497,32.671429
+DEMO100065,14.10.2026,https://example.invalid/SYNTHETIC/65,Villa,875,5464000,0.25,6.5,Müstakil Tapulu,Emlak Ofisinden,41.219815,32.630039
+DEMO100066,07.10.2026,https://example.invalid/SYNTHETIC/66,Konut,620,5840000,2.5,16.5,Müstakil Tapulu,Emlak Ofisinden,41.180303,32.63937
+DEMO100067,27.11.2026,https://example.invalid/SYNTHETIC/67,Bağ & Bahçe,415,906000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.211635,32.639077
+DEMO100068,22.10.2026,https://example.invalid/SYNTHETIC/68,Konut,699,5104000,2.5,16.5,Kat İrtifakı,Emlak Ofisinden,41.232144,32.62315
+DEMO100069,13.10.2026,https://example.invalid/SYNTHETIC/69,Villa,1039,3283000,0.25,6.5,Müstakil Tapulu,Sahibinden,41.204941,32.590212
+DEMO100070,11.11.2026,https://example.invalid/SYNTHETIC/70,Sanayi,1485,7942000,1.0,6.5,Hisseli Tapu,Sahibinden,41.217244,32.607938
+DEMO100071,18.10.2026,https://example.invalid/SYNTHETIC/71,Tarla,3879,6523000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.207764,32.629252
+DEMO100072,18.11.2026,https://example.invalid/SYNTHETIC/72,Ticari + Konut,375,2793000,2.5,14.5,Kat İrtifakı,Sahibinden,41.188826,32.594649
+DEMO100073,13.10.2026,https://example.invalid/SYNTHETIC/73,Tarla,18244,14856000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.216378,32.607562
+DEMO100074,07.10.2026,https://example.invalid/SYNTHETIC/74,Tarla,5685,3075000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.205063,32.658009
+DEMO100075,29.11.2026,https://example.invalid/SYNTHETIC/75,Konut,875,6544000,2.5,20.5,Müstakil Tapulu,Sahibinden,41.208873,32.601582
+DEMO100076,13.10.2026,https://example.invalid/SYNTHETIC/76,Villa,324,491000,0.4,6.5,Hisseli Tapu,Emlak Ofisinden,41.179364,32.664819
+DEMO100077,18.10.2026,https://example.invalid/SYNTHETIC/77,Tarla,1739,3292000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.205448,32.624071
+DEMO100078,09.10.2026,https://example.invalid/SYNTHETIC/78,Sanayi,835,855000,0.6,7.5,Müstakil Tapulu,Emlak Ofisinden,41.167799,32.639977
+DEMO100079,13.10.2026,https://example.invalid/SYNTHETIC/79,Villa,384,6489000,0.25,6.5,Müstakil Tapulu,Emlak Ofisinden,41.203359,32.628137
+DEMO100080,05.10.2026,https://example.invalid/SYNTHETIC/80,Konut,703,7332000,0.6,6.5,Hisseli Tapu,Emlak Ofisinden,41.198995,32.614009
+DEMO100081,15.11.2026,https://example.invalid/SYNTHETIC/81,Villa,563,769000,0.4,6.5,Müstakil Tapulu,Emlak Ofisinden,41.238402,32.658539
+DEMO100082,05.10.2026,https://example.invalid/SYNTHETIC/82,Konut,394,1182000,1.5,10.0,Müstakil Tapulu,Emlak Ofisinden,41.174379,32.615146
+DEMO100083,13.10.2026,https://example.invalid/SYNTHETIC/83,Konut,955,1552000,1.0,8.5,Zilliyet,Emlak Ofisinden,41.162794,32.661772
+DEMO100084,18.10.2026,https://example.invalid/SYNTHETIC/84,Konut,498,1847000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.173428,32.626785
+DEMO100085,24.11.2026,https://example.invalid/SYNTHETIC/85,Ticari + Konut,394,8857000,1.5,11.0,Müstakil Tapulu,Emlak Ofisinden,41.195959,32.620699
+DEMO100086,15.10.2026,https://example.invalid/SYNTHETIC/86,Konut,958,10294000,2.5,16.5,Zilliyet,Sahibinden,41.204311,32.645365
+DEMO100087,23.11.2026,https://example.invalid/SYNTHETIC/87,Konut,509,9638000,1.5,8.0,Müstakil Tapulu,Emlak Ofisinden,41.212087,32.62915
+DEMO100088,05.10.2026,https://example.invalid/SYNTHETIC/88,Sanayi,194,2515000,1.0,7.0,Müstakil Tapulu,Emlak Ofisinden,41.207074,32.622195
+DEMO100089,31.10.2026,https://example.invalid/SYNTHETIC/89,Tarla,1847,345000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.201984,32.673873
+DEMO100090,11.10.2026,https://example.invalid/SYNTHETIC/90,Konut,472,2097000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.197403,32.592765
+DEMO100091,14.10.2026,https://example.invalid/SYNTHETIC/91,Sanayi,1644,1215000,1.0,9.0,Hisseli Tapu,Sahibinden,41.161524,32.654066
+DEMO100092,13.11.2026,https://example.invalid/SYNTHETIC/92,Villa,231,1735000,0.3,6.5,Hisseli Tapu,Sahibinden,41.193097,32.623391
+DEMO100093,10.10.2026,https://example.invalid/SYNTHETIC/93,Sanayi,367,3566000,1.0,9.0,Müstakil Tapulu,Emlak Ofisinden,41.198976,32.641313
+DEMO100094,17.10.2026,https://example.invalid/SYNTHETIC/94,Sanayi,642,409000,0.6,6.5,Hisseli Tapu,Emlak Ofisinden,41.178901,32.682904
+DEMO100095,17.10.2026,https://example.invalid/SYNTHETIC/95,Tarla,6019,7651000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,İnşaat Firmasından,41.198101,32.640497
+DEMO100096,19.11.2026,https://example.invalid/SYNTHETIC/96,Tarla,2592,116000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.192154,32.710787
+DEMO100097,02.10.2026,https://example.invalid/SYNTHETIC/97,Konut,185,484000,2.0,16.0,Hisseli Tapu,Sahibinden,41.183503,32.576258
+DEMO100098,15.10.2026,https://example.invalid/SYNTHETIC/98,Sanayi,510,1874000,1.0,6.5,Müstakil Tapulu,Sahibinden,41.188268,32.648712
+DEMO100099,08.11.2026,https://example.invalid/SYNTHETIC/99,Konut,2973,9950000,1.0,8.5,Müstakil Tapulu,Sahibinden,41.23474,32.615519
+DEMO100100,10.10.2026,https://example.invalid/SYNTHETIC/100,Ticari + Konut,633,3241000,3.0,16.5,Müstakil Tapulu,Sahibinden,41.177925,32.656941
+DEMO100101,03.11.2026,https://example.invalid/SYNTHETIC/101,Konut,496,748000,0.3,6.5,Hisseli Tapu,Emlak Ofisinden,41.197789,32.684489
+DEMO100102,24.11.2026,https://example.invalid/SYNTHETIC/102,Tarla,4670,5262000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.213591,32.628722
+DEMO100103,29.11.2026,https://example.invalid/SYNTHETIC/103,Tarla,2227,332000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.194286,32.575291
+DEMO100104,06.11.2026,https://example.invalid/SYNTHETIC/104,Bağ & Bahçe,332,735000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.211624,32.63275
+DEMO100105,09.10.2026,https://example.invalid/SYNTHETIC/105,Villa,2016,12254000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.192467,32.638582
+DEMO100106,28.11.2026,https://example.invalid/SYNTHETIC/106,Bağ & Bahçe,253,474000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.217914,32.621016
+DEMO100107,12.10.2026,https://example.invalid/SYNTHETIC/107,Konut,218,581000,2.0,16.0,Hisseli Tapu,Emlak Ofisinden,41.218447,32.576409
+DEMO100108,05.10.2026,https://example.invalid/SYNTHETIC/108,Tarla,8665,2755000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,İnşaat Firmasından,41.2322,32.644533
+DEMO100109,01.10.2026,https://example.invalid/SYNTHETIC/109,Sanayi,184,427000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.220431,32.592506
+DEMO100110,13.10.2026,https://example.invalid/SYNTHETIC/110,Villa,585,11238000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.206505,32.628842
+DEMO100111,22.10.2026,https://example.invalid/SYNTHETIC/111,Villa,1050,6670000,0.4,6.5,Hisseli Tapu,Emlak Ofisinden,41.220267,32.623089
+DEMO100112,08.11.2026,https://example.invalid/SYNTHETIC/112,Tarla,3986,286000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.178023,32.696109
+DEMO100113,18.10.2026,https://example.invalid/SYNTHETIC/113,Konut,469,756000,0.6,6.5,Hisseli Tapu,İnşaat Firmasından,41.232241,32.590998
+DEMO100114,18.11.2026,https://example.invalid/SYNTHETIC/114,Konut,1079,6301000,2.0,12.5,Müstakil Tapulu,Emlak Ofisinden,41.211263,32.665087
+DEMO100115,05.11.2026,https://example.invalid/SYNTHETIC/115,Tarla,2950,1500000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.190468,32.657093
+DEMO100116,15.11.2026,https://example.invalid/SYNTHETIC/116,Villa,399,781000,0.25,6.5,Müstakil Tapulu,Sahibinden,41.17426,32.644618
+DEMO100117,07.10.2026,https://example.invalid/SYNTHETIC/117,Ticari,2364,12512000,1.5,12.0,Müstakil Tapulu,Emlak Ofisinden,41.176411,32.649459
+DEMO100118,08.10.2026,https://example.invalid/SYNTHETIC/118,Villa,572,2315000,0.25,6.5,Müstakil Tapulu,Emlak Ofisinden,41.167941,32.619235
+DEMO100119,09.10.2026,https://example.invalid/SYNTHETIC/119,Tarla,2155,1731000,Belirtilmemiş,Belirtilmemiş,Zilliyet,Emlak Ofisinden,41.224554,32.626718
+DEMO100120,24.11.2026,https://example.invalid/SYNTHETIC/120,Konut,1158,13505000,2.5,12.0,Müstakil Tapulu,Sahibinden,41.200587,32.648517
+DEMO100121,16.11.2026,https://example.invalid/SYNTHETIC/121,Konut,271,806000,2.5,20.5,Müstakil Tapulu,Sahibinden,41.2015,32.679193
+DEMO100122,24.10.2026,https://example.invalid/SYNTHETIC/122,Tarla,6227,2834000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.200959,32.644956
+DEMO100123,21.11.2026,https://example.invalid/SYNTHETIC/123,Konut,257,554000,0.6,7.5,Hisseli Tapu,Sahibinden,41.160444,32.616919
+DEMO100124,24.11.2026,https://example.invalid/SYNTHETIC/124,Konut,792,9607000,2.0,13.5,Hisseli Tapu,Emlak Ofisinden,41.202425,32.640339
+DEMO100125,10.11.2026,https://example.invalid/SYNTHETIC/125,Bağ & Bahçe,926,1933000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.20321,32.637691
+DEMO100126,20.10.2026,https://example.invalid/SYNTHETIC/126,Bağ & Bahçe,716,1632000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.195147,32.621086
+DEMO100127,03.11.2026,https://example.invalid/SYNTHETIC/127,Konut,290,4163000,0.3,6.5,Müstakil Tapulu,Sahibinden,41.190595,32.628763
+DEMO100128,13.10.2026,https://example.invalid/SYNTHETIC/128,Tarla,5253,897000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.175897,32.601824
+DEMO100129,11.10.2026,https://example.invalid/SYNTHETIC/129,Konut,310,1098000,2.0,16.0,Hisseli Tapu,Sahibinden,41.21379,32.670951
+DEMO100130,06.10.2026,https://example.invalid/SYNTHETIC/130,Villa,339,3873000,0.4,6.5,Kat İrtifakı,Emlak Ofisinden,41.221381,32.627047
+DEMO100131,27.10.2026,https://example.invalid/SYNTHETIC/131,Ticari + Konut,347,6632000,2.0,11.5,Müstakil Tapulu,Emlak Ofisinden,41.208471,32.646107
+DEMO100132,27.10.2026,https://example.invalid/SYNTHETIC/132,Tarla,16175,1328000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.158747,32.684483
+DEMO100133,05.11.2026,https://example.invalid/SYNTHETIC/133,Konut,245,4228000,2.5,18.5,Müstakil Tapulu,Sahibinden,41.208406,32.647734
+DEMO100134,14.11.2026,https://example.invalid/SYNTHETIC/134,Villa,909,5220000,0.25,6.5,Müstakil Tapulu,Emlak Ofisinden,41.187716,32.6283
+DEMO100135,01.10.2026,https://example.invalid/SYNTHETIC/135,Tarla,6610,5807000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.212068,32.608006
+DEMO100136,06.11.2026,https://example.invalid/SYNTHETIC/136,Tarla,8004,6822000,Belirtilmemiş,Belirtilmemiş,Kat İrtifakı,Sahibinden,41.187829,32.633696
+DEMO100137,17.11.2026,https://example.invalid/SYNTHETIC/137,Tarla,3959,3196000,Belirtilmemiş,Belirtilmemiş,Kat İrtifakı,Sahibinden,41.187946,32.642996
+DEMO100138,05.11.2026,https://example.invalid/SYNTHETIC/138,Konut,468,794000,2.5,18.0,Müstakil Tapulu,Emlak Ofisinden,41.163227,32.591056
+DEMO100139,09.10.2026,https://example.invalid/SYNTHETIC/139,Konut,482,4425000,0.6,6.5,Kat İrtifakı,Emlak Ofisinden,41.200703,32.617848
+DEMO100140,08.11.2026,https://example.invalid/SYNTHETIC/140,Konut,640,6197000,1.5,8.0,Müstakil Tapulu,Emlak Ofisinden,41.19071,32.630467
+DEMO100141,05.11.2026,https://example.invalid/SYNTHETIC/141,Konut,526,9876000,2.5,19.5,Müstakil Tapulu,Emlak Ofisinden,41.202878,32.638092
+DEMO100142,17.10.2026,https://example.invalid/SYNTHETIC/142,Konut,936,4188000,1.5,8.0,Hisseli Tapu,Sahibinden,41.19817,32.588721
+DEMO100143,19.11.2026,https://example.invalid/SYNTHETIC/143,Tarla,13241,1805000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.208826,32.579107
+DEMO100144,01.10.2026,https://example.invalid/SYNTHETIC/144,Tarla,15775,16697000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.202428,32.640594
+DEMO100145,09.10.2026,https://example.invalid/SYNTHETIC/145,Konut,625,2842000,1.5,10.0,Hisseli Tapu,Emlak Ofisinden,41.225262,32.622731
+DEMO100146,13.11.2026,https://example.invalid/SYNTHETIC/146,Konut,586,6229000,1.0,6.5,Hisseli Tapu,Sahibinden,41.186238,32.640976
+DEMO100147,12.10.2026,https://example.invalid/SYNTHETIC/147,Tarla,1418,221000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.199548,32.684029
+DEMO100148,08.11.2026,https://example.invalid/SYNTHETIC/148,Konut,618,5817000,1.5,10.0,Hisseli Tapu,Emlak Ofisinden,41.214306,32.614634
+DEMO100149,26.10.2026,https://example.invalid/SYNTHETIC/149,Sanayi,803,3268000,1.0,7.5,Müstakil Tapulu,Sahibinden,41.194339,32.618595
+DEMO100150,20.11.2026,https://example.invalid/SYNTHETIC/150,Konut,475,9579000,2.0,12.0,Hisseli Tapu,Emlak Ofisinden,41.208519,32.631995
+DEMO100151,08.11.2026,https://example.invalid/SYNTHETIC/151,Konut,529,7698000,0.3,6.5,Hisseli Tapu,Emlak Ofisinden,41.189986,32.626532
+DEMO100152,29.11.2026,https://example.invalid/SYNTHETIC/152,Konut,1532,2492000,2.0,14.0,Müstakil Tapulu,Sahibinden,41.216705,32.684953
+DEMO100153,17.11.2026,https://example.invalid/SYNTHETIC/153,Konut,389,5389000,1.5,9.0,Müstakil Tapulu,Sahibinden,41.198372,32.618421
+DEMO100154,10.10.2026,https://example.invalid/SYNTHETIC/154,Ticari + Konut,557,1598000,3.0,21.5,Hisseli Tapu,Emlak Ofisinden,41.194495,32.686046
+DEMO100155,07.11.2026,https://example.invalid/SYNTHETIC/155,Konut,501,6947000,0.3,6.5,Hisseli Tapu,Emlak Ofisinden,41.199723,32.6204
+DEMO100156,15.10.2026,https://example.invalid/SYNTHETIC/156,Ticari,585,6594000,1.5,11.0,Müstakil Tapulu,Emlak Ofisinden,41.181271,32.624856
+DEMO100157,14.11.2026,https://example.invalid/SYNTHETIC/157,Ticari + Konut,1124,16261000,2.0,14.0,Müstakil Tapulu,Emlak Ofisinden,41.198974,32.646545
+DEMO100158,29.11.2026,https://example.invalid/SYNTHETIC/158,Konut,641,3112000,0.3,6.5,Müstakil Tapulu,Sahibinden,41.192348,32.650772
+DEMO100159,21.10.2026,https://example.invalid/SYNTHETIC/159,Bağ & Bahçe,491,403000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.225068,32.589668
+DEMO100160,31.10.2026,https://example.invalid/SYNTHETIC/160,Villa,423,2576000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.194674,32.612678
+DEMO100161,08.10.2026,https://example.invalid/SYNTHETIC/161,Villa,318,1682000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.19852,32.650113
+DEMO100162,09.10.2026,https://example.invalid/SYNTHETIC/162,Tarla,5698,3823000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.192554,32.626414
+DEMO100163,12.11.2026,https://example.invalid/SYNTHETIC/163,Konut,267,1177000,0.3,6.5,Hisseli Tapu,Sahibinden,41.217507,32.641607
+DEMO100164,05.10.2026,https://example.invalid/SYNTHETIC/164,Konut,1321,18699000,0.3,7.0,Müstakil Tapulu,Emlak Ofisinden,41.200447,32.629974
+DEMO100165,06.10.2026,https://example.invalid/SYNTHETIC/165,Bağ & Bahçe,621,1032000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.184761,32.635599
+DEMO100166,10.11.2026,https://example.invalid/SYNTHETIC/166,Ticari + Konut,1368,26750000,3.0,22.0,Müstakil Tapulu,Emlak Ofisinden,41.190587,32.645711
+DEMO100167,08.11.2026,https://example.invalid/SYNTHETIC/167,Ticari,1107,26840000,1.5,11.0,Kat İrtifakı,Sahibinden,41.216272,32.63039
+DEMO100168,22.11.2026,https://example.invalid/SYNTHETIC/168,Konut,435,3507000,2.5,15.0,Hisseli Tapu,Emlak Ofisinden,41.193814,32.59039
+DEMO100169,05.10.2026,https://example.invalid/SYNTHETIC/169,Ticari + Konut,570,4340000,2.0,8.5,Müstakil Tapulu,Sahibinden,41.224824,32.593778
+DEMO100170,31.10.2026,https://example.invalid/SYNTHETIC/170,Tarla,1846,295000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.166671,32.660506
+DEMO100171,29.10.2026,https://example.invalid/SYNTHETIC/171,Tarla,608,158000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.181899,32.657487
+DEMO100172,22.11.2026,https://example.invalid/SYNTHETIC/172,Ticari + Konut,784,11300000,1.5,8.0,Müstakil Tapulu,Sahibinden,41.196351,32.640986
+DEMO100173,11.11.2026,https://example.invalid/SYNTHETIC/173,Villa,907,1682000,0.25,6.5,Müstakil Tapulu,Sahibinden,41.241386,32.628546
+DEMO100174,22.10.2026,https://example.invalid/SYNTHETIC/174,Tarla,3521,292000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.203874,32.713204
+DEMO100175,24.11.2026,https://example.invalid/SYNTHETIC/175,Konut,580,1188000,1.0,6.5,Müstakil Tapulu,Sahibinden,41.214686,32.575306
+DEMO100176,10.11.2026,https://example.invalid/SYNTHETIC/176,Tarla,2696,1790000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.213684,32.604552
+DEMO100177,28.10.2026,https://example.invalid/SYNTHETIC/177,Konut,260,6164000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.205839,32.631166
+DEMO100178,25.10.2026,https://example.invalid/SYNTHETIC/178,Konut,886,1456000,1.0,7.5,Müstakil Tapulu,Emlak Ofisinden,41.157917,32.631387
+DEMO100179,02.11.2026,https://example.invalid/SYNTHETIC/179,Konut,321,514000,1.5,9.0,Hisseli Tapu,Emlak Ofisinden,41.234463,32.58915
+DEMO100180,22.11.2026,https://example.invalid/SYNTHETIC/180,Ticari,771,16034000,1.5,6.5,Kat İrtifakı,Sahibinden,41.207085,32.650567
+DEMO100181,06.10.2026,https://example.invalid/SYNTHETIC/181,Konut,702,720000,0.3,6.5,Hisseli Tapu,Sahibinden,41.193136,32.684949
+DEMO100182,23.10.2026,https://example.invalid/SYNTHETIC/182,Sanayi,734,735000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.174763,32.662625
+DEMO100183,29.10.2026,https://example.invalid/SYNTHETIC/183,Villa,1376,3292000,0.4,6.5,Müstakil Tapulu,İnşaat Firmasından,41.223349,32.601589
+DEMO100184,06.10.2026,https://example.invalid/SYNTHETIC/184,Konut,877,9191000,0.3,6.5,Hisseli Tapu,Emlak Ofisinden,41.200193,32.609788
+DEMO100185,23.11.2026,https://example.invalid/SYNTHETIC/185,Ticari,565,3441000,2.0,16.0,Hisseli Tapu,Emlak Ofisinden,41.22952,32.586222
+DEMO100186,19.11.2026,https://example.invalid/SYNTHETIC/186,Bağ & Bahçe,711,692000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.206285,32.593763
+DEMO100187,23.10.2026,https://example.invalid/SYNTHETIC/187,Ticari,783,7987000,1.5,6.5,Kat İrtifakı,Emlak Ofisinden,41.224744,32.602489
+DEMO100188,06.10.2026,https://example.invalid/SYNTHETIC/188,Konut,257,1464000,2.0,14.0,Müstakil Tapulu,Emlak Ofisinden,41.17905,32.621739
+DEMO100189,13.10.2026,https://example.invalid/SYNTHETIC/189,Konut,133,721000,1.0,6.5,Hisseli Tapu,Emlak Ofisinden,41.1982,32.601612
+DEMO100190,14.11.2026,https://example.invalid/SYNTHETIC/190,Tarla,2115,2093000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.193057,32.630662
+DEMO100191,12.10.2026,https://example.invalid/SYNTHETIC/191,Bağ & Bahçe,852,331000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.236892,32.643131
+DEMO100192,22.11.2026,https://example.invalid/SYNTHETIC/192,Ticari,396,7107000,1.5,6.5,Müstakil Tapulu,Emlak Ofisinden,41.203324,32.644598
+DEMO100193,28.10.2026,https://example.invalid/SYNTHETIC/193,Konut,586,11701000,2.5,18.5,Müstakil Tapulu,Emlak Ofisinden,41.201252,32.631069
+DEMO100194,14.10.2026,https://example.invalid/SYNTHETIC/194,Konut,713,4117000,1.0,9.0,Müstakil Tapulu,Sahibinden,41.187662,32.653049
+DEMO100195,22.11.2026,https://example.invalid/SYNTHETIC/195,Konut,1017,11027000,1.5,7.0,Müstakil Tapulu,Emlak Ofisinden,41.2153,32.614543
+DEMO100196,12.10.2026,https://example.invalid/SYNTHETIC/196,Konut,967,4384000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.198335,32.654624
+DEMO100197,27.10.2026,https://example.invalid/SYNTHETIC/197,Ticari + Konut,795,2471000,2.0,11.5,Müstakil Tapulu,Emlak Ofisinden,41.183945,32.6768
+DEMO100198,19.11.2026,https://example.invalid/SYNTHETIC/198,Villa,1821,24721000,0.4,6.5,Müstakil Tapulu,Emlak Ofisinden,41.20126,32.639525
+DEMO100199,07.10.2026,https://example.invalid/SYNTHETIC/199,Tarla,3496,2706000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.186864,32.63137
+DEMO100200,23.10.2026,https://example.invalid/SYNTHETIC/200,Bağ & Bahçe,819,633000,Belirtilmemiş,Belirtilmemiş,Zilliyet,Emlak Ofisinden,41.185981,32.619301
+DEMO100201,28.10.2026,https://example.invalid/SYNTHETIC/201,Tarla,6889,10845000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.206827,32.631529
+DEMO100202,24.10.2026,https://example.invalid/SYNTHETIC/202,Konut,364,8956000,2.0,13.0,Müstakil Tapulu,Sahibinden,41.209872,32.618337
+DEMO100203,18.10.2026,https://example.invalid/SYNTHETIC/203,Konut,437,2912000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.211849,32.649126
+DEMO100204,10.11.2026,https://example.invalid/SYNTHETIC/204,Bağ & Bahçe,1200,377000,Belirtilmemiş,Belirtilmemiş,Zilliyet,Emlak Ofisinden,41.236602,32.648445
+DEMO100205,03.11.2026,https://example.invalid/SYNTHETIC/205,Konut,861,4794000,1.0,8.5,Müstakil Tapulu,Emlak Ofisinden,41.197881,32.602491
+DEMO100206,01.10.2026,https://example.invalid/SYNTHETIC/206,Konut,1043,11127000,1.5,11.0,Müstakil Tapulu,Emlak Ofisinden,41.191187,32.63937
+DEMO100207,30.10.2026,https://example.invalid/SYNTHETIC/207,Sanayi,328,2077000,1.0,6.5,Kat İrtifakı,Emlak Ofisinden,41.204339,32.611346
+DEMO100208,04.10.2026,https://example.invalid/SYNTHETIC/208,Konut,489,4396000,1.5,9.5,Müstakil Tapulu,İnşaat Firmasından,41.219818,32.616939
+DEMO100209,23.11.2026,https://example.invalid/SYNTHETIC/209,Konut,757,4955000,1.0,9.0,Müstakil Tapulu,Emlak Ofisinden,41.220163,32.618261
+DEMO100210,09.11.2026,https://example.invalid/SYNTHETIC/210,Tarla,5161,1033000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.230455,32.6604
+DEMO100211,23.10.2026,https://example.invalid/SYNTHETIC/211,Ticari,333,2529000,2.0,13.0,Müstakil Tapulu,Emlak Ofisinden,41.222388,32.640847
+DEMO100212,04.11.2026,https://example.invalid/SYNTHETIC/212,Konut,1802,14513000,2.5,17.5,Müstakil Tapulu,Emlak Ofisinden,41.204163,32.64576
+DEMO100213,21.11.2026,https://example.invalid/SYNTHETIC/213,Sanayi,1200,2007000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.173824,32.648454
+DEMO100214,09.10.2026,https://example.invalid/SYNTHETIC/214,Tarla,4000,6250000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.20465,32.623656
+DEMO100215,30.10.2026,https://example.invalid/SYNTHETIC/215,Tarla,5461,1537000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.230899,32.610639
+DEMO100216,09.11.2026,https://example.invalid/SYNTHETIC/216,Bağ & Bahçe,511,142000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.163951,32.653924
+DEMO100217,14.11.2026,https://example.invalid/SYNTHETIC/217,Konut,119,758000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.207244,32.660837
+DEMO100218,09.10.2026,https://example.invalid/SYNTHETIC/218,Konut,762,10449000,2.0,13.5,Müstakil Tapulu,Emlak Ofisinden,41.197108,32.645296
+DEMO100219,17.10.2026,https://example.invalid/SYNTHETIC/219,Konut,288,3928000,1.5,11.0,Hisseli Tapu,Sahibinden,41.191672,32.626782
+DEMO100220,21.11.2026,https://example.invalid/SYNTHETIC/220,Ticari,380,12324000,1.5,10.5,Hisseli Tapu,Emlak Ofisinden,41.207868,32.628081
+DEMO100221,24.11.2026,https://example.invalid/SYNTHETIC/221,Sanayi,297,258000,1.0,8.0,Hisseli Tapu,Emlak Ofisinden,41.210736,32.686577
+DEMO100222,27.10.2026,https://example.invalid/SYNTHETIC/222,Villa,297,888000,0.4,6.5,Müstakil Tapulu,Emlak Ofisinden,41.178872,32.622856
+DEMO100223,12.11.2026,https://example.invalid/SYNTHETIC/223,Villa,1022,2490000,0.3,6.5,Müstakil Tapulu,İnşaat Firmasından,41.230575,32.640012
+DEMO100224,20.10.2026,https://example.invalid/SYNTHETIC/224,Sanayi,693,1073000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.225074,32.640285
+DEMO100225,09.11.2026,https://example.invalid/SYNTHETIC/225,Tarla,7893,911000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.210213,32.703202
+DEMO100226,09.10.2026,https://example.invalid/SYNTHETIC/226,Bağ & Bahçe,1105,476000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.182062,32.604645
+DEMO100227,18.11.2026,https://example.invalid/SYNTHETIC/227,Villa,1278,4832000,0.25,6.5,Müstakil Tapulu,Sahibinden,41.201318,32.606399
+DEMO100228,09.11.2026,https://example.invalid/SYNTHETIC/228,Ticari + Konut,625,20914000,3.0,18.5,Müstakil Tapulu,Emlak Ofisinden,41.209077,32.615966
+DEMO100229,08.10.2026,https://example.invalid/SYNTHETIC/229,Villa,2620,12531000,0.4,6.5,Hisseli Tapu,Sahibinden,41.188463,32.629041
+DEMO100230,03.10.2026,https://example.invalid/SYNTHETIC/230,Konut,348,4811000,1.0,9.0,Hisseli Tapu,Emlak Ofisinden,41.198943,32.622355
+DEMO100231,12.11.2026,https://example.invalid/SYNTHETIC/231,Konut,432,2633000,1.5,12.5,Müstakil Tapulu,Emlak Ofisinden,41.195248,32.605848
+DEMO100232,26.11.2026,https://example.invalid/SYNTHETIC/232,Ticari + Konut,731,3179000,1.5,9.5,Hisseli Tapu,Emlak Ofisinden,41.23419,32.615222
+DEMO100233,14.11.2026,https://example.invalid/SYNTHETIC/233,Konut,1162,14539000,0.6,6.5,Hisseli Tapu,Sahibinden,41.202252,32.620156
+DEMO100234,31.10.2026,https://example.invalid/SYNTHETIC/234,Konut,292,991000,1.0,8.5,Müstakil Tapulu,Emlak Ofisinden,41.242073,32.639103
+DEMO100235,07.11.2026,https://example.invalid/SYNTHETIC/235,Tarla,5000,5381000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.205356,32.639611
+DEMO100236,07.11.2026,https://example.invalid/SYNTHETIC/236,Ticari + Konut,909,30600000,2.5,17.5,Müstakil Tapulu,Emlak Ofisinden,41.209111,32.626605
+DEMO100237,01.11.2026,https://example.invalid/SYNTHETIC/237,Villa,511,5399000,0.3,6.5,Zilliyet,Emlak Ofisinden,41.211476,32.641992
+DEMO100238,05.10.2026,https://example.invalid/SYNTHETIC/238,Ticari,375,12309000,1.5,6.5,Hisseli Tapu,Emlak Ofisinden,41.203404,32.614883
+DEMO100239,14.10.2026,https://example.invalid/SYNTHETIC/239,Tarla,7752,962000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.179301,32.592574
+DEMO100240,09.11.2026,https://example.invalid/SYNTHETIC/240,Konut,357,6958000,2.0,6.5,Hisseli Tapu,Sahibinden,41.20787,32.631108
+DEMO100241,30.10.2026,https://example.invalid/SYNTHETIC/241,Ticari,869,12183000,1.5,13.0,Hisseli Tapu,Sahibinden,41.206471,32.643691
+DEMO100242,05.11.2026,https://example.invalid/SYNTHETIC/242,Tarla,1988,2231000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.19229,32.63209
+DEMO100243,21.11.2026,https://example.invalid/SYNTHETIC/243,Bağ & Bahçe,792,573000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.187762,32.625265
+DEMO100244,15.10.2026,https://example.invalid/SYNTHETIC/244,Ticari,779,6819000,1.5,11.0,Hisseli Tapu,Emlak Ofisinden,41.228414,32.624651
+DEMO100245,09.10.2026,https://example.invalid/SYNTHETIC/245,Tarla,3603,3837000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.219227,32.625982
+DEMO100246,21.11.2026,https://example.invalid/SYNTHETIC/246,Tarla,9830,1830000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.183477,32.587049
+DEMO100247,31.10.2026,https://example.invalid/SYNTHETIC/247,Konut,415,978000,1.0,6.5,Müstakil Tapulu,Emlak Ofisinden,41.207537,32.579728
+DEMO100248,12.11.2026,https://example.invalid/SYNTHETIC/248,Ticari + Konut,997,7310000,3.0,17.5,Hisseli Tapu,Sahibinden,41.232397,32.622943
+DEMO100249,04.10.2026,https://example.invalid/SYNTHETIC/249,Sanayi,329,657000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.225344,32.616707
+DEMO100250,12.10.2026,https://example.invalid/SYNTHETIC/250,Konut,566,1975000,2.0,11.5,Hisseli Tapu,Sahibinden,41.231493,32.608155
+DEMO100251,24.10.2026,https://example.invalid/SYNTHETIC/251,Konut,990,2865000,1.5,11.5,Müstakil Tapulu,Emlak Ofisinden,41.244279,32.62192
+DEMO100252,21.10.2026,https://example.invalid/SYNTHETIC/252,Konut,278,721000,2.5,17.5,Müstakil Tapulu,İnşaat Firmasından,41.168638,32.605376
+DEMO100253,24.10.2026,https://example.invalid/SYNTHETIC/253,Konut,458,975000,1.5,6.5,Müstakil Tapulu,Emlak Ofisinden,41.239907,32.591684
+DEMO100254,14.10.2026,https://example.invalid/SYNTHETIC/254,Ticari,738,3619000,2.0,12.0,Müstakil Tapulu,Sahibinden,41.203392,32.676956
+DEMO100255,20.10.2026,https://example.invalid/SYNTHETIC/255,Ticari,743,17527000,3.0,21.5,Müstakil Tapulu,Sahibinden,41.200767,32.645956
+DEMO100256,07.10.2026,https://example.invalid/SYNTHETIC/256,Ticari + Konut,549,5353000,2.5,19.5,Müstakil Tapulu,Emlak Ofisinden,41.218091,32.599812
+DEMO100257,08.10.2026,https://example.invalid/SYNTHETIC/257,Konut,204,1011000,0.3,6.5,Müstakil Tapulu,Sahibinden,41.190616,32.609763
+DEMO100258,04.10.2026,https://example.invalid/SYNTHETIC/258,Konut,221,358000,1.0,7.5,Müstakil Tapulu,Emlak Ofisinden,41.175731,32.576514
+DEMO100259,18.11.2026,https://example.invalid/SYNTHETIC/259,Konut,319,1600000,2.5,15.5,Hisseli Tapu,Emlak Ofisinden,41.184283,32.622266
+DEMO100260,02.10.2026,https://example.invalid/SYNTHETIC/260,Konut,2405,21307000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.217581,32.624342
+DEMO100261,16.11.2026,https://example.invalid/SYNTHETIC/261,Ticari,1441,11933000,1.5,12.0,Müstakil Tapulu,Emlak Ofisinden,41.219713,32.639346
+DEMO100262,15.10.2026,https://example.invalid/SYNTHETIC/262,Ticari,251,1560000,2.0,14.0,Hisseli Tapu,Emlak Ofisinden,41.185432,32.662435
+DEMO100263,04.11.2026,https://example.invalid/SYNTHETIC/263,Konut,1067,5512000,1.0,10.0,Hisseli Tapu,Emlak Ofisinden,41.179553,32.638165
+DEMO100264,14.10.2026,https://example.invalid/SYNTHETIC/264,Konut,828,14835000,2.0,11.5,Müstakil Tapulu,Emlak Ofisinden,41.19708,32.619555
+DEMO100265,02.10.2026,https://example.invalid/SYNTHETIC/265,Tarla,2954,3093000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.198969,32.636997
+DEMO100266,04.10.2026,https://example.invalid/SYNTHETIC/266,Villa,429,772000,0.4,6.5,Müstakil Tapulu,Emlak Ofisinden,41.231132,32.656353
+DEMO100267,24.10.2026,https://example.invalid/SYNTHETIC/267,Konut,551,12465000,2.0,12.5,Müstakil Tapulu,Emlak Ofisinden,41.208732,32.628428
+DEMO100268,23.11.2026,https://example.invalid/SYNTHETIC/268,Tarla,4187,5521000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.212063,32.614637
+DEMO100269,07.10.2026,https://example.invalid/SYNTHETIC/269,Konut,1504,8193000,1.5,9.5,Müstakil Tapulu,Emlak Ofisinden,41.231814,32.63284
+DEMO100270,08.10.2026,https://example.invalid/SYNTHETIC/270,Konut,1132,8279000,0.3,6.5,Müstakil Tapulu,Sahibinden,41.192873,32.598913
+DEMO100271,03.11.2026,https://example.invalid/SYNTHETIC/271,Bağ & Bahçe,484,297000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.19054,32.59331
+DEMO100272,27.10.2026,https://example.invalid/SYNTHETIC/272,Ticari + Konut,1262,20401000,3.0,17.0,Hisseli Tapu,Emlak Ofisinden,41.193716,32.621404
+DEMO100273,12.11.2026,https://example.invalid/SYNTHETIC/273,Konut,880,2429000,2.0,12.0,Müstakil Tapulu,Sahibinden,41.183073,32.60094
+DEMO100274,11.11.2026,https://example.invalid/SYNTHETIC/274,Villa,961,3037000,0.4,6.5,Müstakil Tapulu,Emlak Ofisinden,41.20996,32.595361
+DEMO100275,30.10.2026,https://example.invalid/SYNTHETIC/275,Tarla,8777,5045000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.20508,32.648589
+DEMO100276,05.10.2026,https://example.invalid/SYNTHETIC/276,Ticari + Konut,387,6008000,2.0,11.0,Müstakil Tapulu,Emlak Ofisinden,41.208174,32.644352
+DEMO100277,14.10.2026,https://example.invalid/SYNTHETIC/277,Bağ & Bahçe,1024,723000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.224034,32.652959
+DEMO100278,04.10.2026,https://example.invalid/SYNTHETIC/278,Villa,763,513000,0.4,6.5,Müstakil Tapulu,Sahibinden,41.214365,32.708446
+DEMO100279,24.10.2026,https://example.invalid/SYNTHETIC/279,Ticari + Konut,604,2693000,3.0,19.0,Hisseli Tapu,Emlak Ofisinden,41.177339,32.647224
+DEMO100280,28.10.2026,https://example.invalid/SYNTHETIC/280,Tarla,6334,2712000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Sahibinden,41.191728,32.610218
+DEMO100281,18.10.2026,https://example.invalid/SYNTHETIC/281,Tarla,12277,1290000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Emlak Ofisinden,41.157344,32.636277
+DEMO100282,13.10.2026,https://example.invalid/SYNTHETIC/282,Konut,990,5196000,1.5,7.0,Hisseli Tapu,Emlak Ofisinden,41.218053,32.660285
+DEMO100283,19.10.2026,https://example.invalid/SYNTHETIC/283,Villa,928,10612000,0.25,6.5,Hisseli Tapu,Sahibinden,41.206218,32.631617
+DEMO100284,21.10.2026,https://example.invalid/SYNTHETIC/284,Konut,352,695000,1.5,12.5,Müstakil Tapulu,Emlak Ofisinden,41.159682,32.608383
+DEMO100285,07.10.2026,https://example.invalid/SYNTHETIC/285,Konut,489,744000,0.3,6.5,Hisseli Tapu,Emlak Ofisinden,41.219609,32.686153
+DEMO100286,16.10.2026,https://example.invalid/SYNTHETIC/286,Konut,153,395000,0.6,7.0,Müstakil Tapulu,Emlak Ofisinden,41.170563,32.640615
+DEMO100287,04.11.2026,https://example.invalid/SYNTHETIC/287,Konut,302,806000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.224436,32.582179
+DEMO100288,23.10.2026,https://example.invalid/SYNTHETIC/288,Konut,688,6598000,0.3,6.5,Müstakil Tapulu,Sahibinden,41.218301,32.63007
+DEMO100289,08.10.2026,https://example.invalid/SYNTHETIC/289,Konut,1113,19880000,1.5,14.0,Müstakil Tapulu,Sahibinden,41.200168,32.633113
+DEMO100290,08.10.2026,https://example.invalid/SYNTHETIC/290,Sanayi,798,1767000,1.0,9.5,Müstakil Tapulu,Sahibinden,41.222659,32.617129
+DEMO100291,13.11.2026,https://example.invalid/SYNTHETIC/291,Tarla,1417,148000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.194243,32.688481
+DEMO100292,09.11.2026,https://example.invalid/SYNTHETIC/292,Ticari + Konut,660,4551000,3.0,24.0,Müstakil Tapulu,Emlak Ofisinden,41.225972,32.650555
+DEMO100293,15.11.2026,https://example.invalid/SYNTHETIC/293,Villa,317,613000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.186552,32.592944
+DEMO100294,19.10.2026,https://example.invalid/SYNTHETIC/294,Tarla,3165,2095000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.187392,32.635979
+DEMO100295,24.11.2026,https://example.invalid/SYNTHETIC/295,Tarla,3240,1258000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.20272,32.591896
+DEMO100296,05.11.2026,https://example.invalid/SYNTHETIC/296,Sanayi,762,1224000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.232274,32.58016
+DEMO100297,03.10.2026,https://example.invalid/SYNTHETIC/297,Ticari + Konut,413,3768000,2.5,15.0,Müstakil Tapulu,Emlak Ofisinden,41.219324,32.608188
+DEMO100298,31.10.2026,https://example.invalid/SYNTHETIC/298,Konut,937,10769000,1.0,6.5,Müstakil Tapulu,İnşaat Firmasından,41.197222,32.616945
+DEMO100299,31.10.2026,https://example.invalid/SYNTHETIC/299,Konut,251,845000,1.0,7.5,Hisseli Tapu,Emlak Ofisinden,41.186384,32.618409
+DEMO100300,01.11.2026,https://example.invalid/SYNTHETIC/300,Ticari + Konut,746,13328000,3.0,19.0,Zilliyet,Sahibinden,41.209465,32.653382
+DEMO100301,24.10.2026,https://example.invalid/SYNTHETIC/301,Konut,139,500000,1.0,6.5,Müstakil Tapulu,Sahibinden,41.184954,32.659917
+DEMO100302,18.11.2026,https://example.invalid/SYNTHETIC/302,Ticari + Konut,602,10804000,2.5,16.5,Müstakil Tapulu,Emlak Ofisinden,41.214219,32.617934
+DEMO100303,27.11.2026,https://example.invalid/SYNTHETIC/303,Konut,470,2361000,1.5,8.0,Müstakil Tapulu,İnşaat Firmasından,41.188549,32.596267
+DEMO100304,24.11.2026,https://example.invalid/SYNTHETIC/304,Bağ & Bahçe,1113,445000,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,Emlak Ofisinden,41.226442,32.577782
+DEMO100305,30.10.2026,https://example.invalid/SYNTHETIC/305,Konut,516,9281000,2.0,15.5,Hisseli Tapu,Emlak Ofisinden,41.198772,32.64421
+DEMO100306,07.11.2026,https://example.invalid/SYNTHETIC/306,Konut,1337,15013000,2.0,15.0,Müstakil Tapulu,Emlak Ofisinden,41.204464,32.64819
+DEMO100307,27.10.2026,https://example.invalid/SYNTHETIC/307,Villa,205,484000,0.4,6.5,Müstakil Tapulu,Emlak Ofisinden,41.212991,32.585574
+DEMO100308,05.10.2026,https://example.invalid/SYNTHETIC/308,Tarla,2278,371000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.228067,32.574858
+DEMO100309,06.11.2026,https://example.invalid/SYNTHETIC/309,Sanayi,271,355000,0.6,6.5,Müstakil Tapulu,Sahibinden,41.228894,32.59212
+DEMO100310,28.10.2026,https://example.invalid/SYNTHETIC/310,Konut,564,9676000,1.0,10.5,Müstakil Tapulu,Sahibinden,41.199052,32.622364
+DEMO100311,22.10.2026,https://example.invalid/SYNTHETIC/311,Tarla,4475,4096000,Belirtilmemiş,Belirtilmemiş,Hisseli Tapu,Sahibinden,41.191167,32.626891
+DEMO100312,19.10.2026,https://example.invalid/SYNTHETIC/312,Ticari + Konut,748,37908000,2.5,16.5,Zilliyet,Emlak Ofisinden,41.204214,32.628792
+DEMO100313,29.10.2026,https://example.invalid/SYNTHETIC/313,Sanayi,470,689000,1.0,6.5,Müstakil Tapulu,Sahibinden,41.181296,32.596002
+DEMO100314,09.11.2026,https://example.invalid/SYNTHETIC/314,Konut,513,804000,1.0,7.0,Müstakil Tapulu,Emlak Ofisinden,41.173718,32.591544
+DEMO100315,03.11.2026,https://example.invalid/SYNTHETIC/315,Sanayi,1372,7275000,0.6,6.5,Müstakil Tapulu,Emlak Ofisinden,41.198789,32.613263
+DEMO100316,31.10.2026,https://example.invalid/SYNTHETIC/316,Ticari + Konut,817,6658000,3.0,22.5,Müstakil Tapulu,Emlak Ofisinden,41.187786,32.601046
+DEMO100317,04.10.2026,https://example.invalid/SYNTHETIC/317,Konut,251,1701000,1.0,6.5,Müstakil Tapulu,Sahibinden,41.218714,32.608165
+DEMO100318,17.10.2026,https://example.invalid/SYNTHETIC/318,Konut,306,271000,0.3,6.5,Müstakil Tapulu,Emlak Ofisinden,41.157777,32.642813
+DEMO100319,08.10.2026,https://example.invalid/SYNTHETIC/319,Konut,433,1623000,1.0,6.5,Hisseli Tapu,Emlak Ofisinden,41.227981,32.625953

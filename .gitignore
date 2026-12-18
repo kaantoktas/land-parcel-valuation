@@ -1,0 +1,15 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# PRIVATE: raw listings with URL + İlan No (report appendix only, never on GitHub/Zenodo)
+data/private/
+
+# runtime state of the web app (uploads, retrained versions)
+data/uploads/
+outputs/predictions/_tmp_download.tif
+outputs/predictions/grid_predictions_*.csv
+outputs/models/model_v[2-9]*.joblib

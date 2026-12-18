@@ -1,0 +1,25 @@
+{
+  "current": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "created": "2026-12-18 16:13",
+      "model": "XGBoost",
+      "params": {
+        "n_estimators": 800,
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "subsample": 0.7,
+        "colsample_bytree": 0.7,
+        "min_child_weight": 3
+      },
+      "n_train": 320,
+      "note": "initial training (scripts/03_train_models.py)",
+      "cv_r2": 0.8711172233943238,
+      "cv_rmse": 2628.925172642058,
+      "cv_mae": 1303.3181076466174,
+      "cv_r2_fold_sd": 0.03475700872242073,
+      "cv_rmse_fold_sd": 542.1550295830303
+    }
+  ]
+}

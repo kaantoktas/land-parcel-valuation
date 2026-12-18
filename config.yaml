@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Project configuration: edit THIS file when you switch to your real data.
+# ---------------------------------------------------------------------------
+project:
+  title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
+  course: "CME434 Geographic Information Systems, Karabük University"
+  supervisor: "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
+  # TODO: replace with real names and student numbers
+  members:
+    - {name: "Student Name 1", number: "0000000001"}
+    - {name: "Student Name 2", number: "0000000002"}
+    - {name: "Student Name 3", number: "0000000003"}
+    - {name: "Student Name 4", number: "0000000004"}
+  github_url: "https://github.com/USERNAME/land-parcel-valuation"
+  app_url: "https://YOUR-APP.streamlit.app"
+  zenodo_doi: "10.5281/zenodo.XXXXXXX"
+
+study_area:
+  # TODO: your ilçe. Boundary file: data/features/vectors/study_area.geojson
+  name: "Karabük Merkez (placeholder)"
+  bbox: [32.56, 41.15, 32.72, 41.25]   # lon_min, lat_min, lon_max, lat_max (WGS84)
+  city_centre: [32.6266, 41.2061]       # lon, lat
+  projected_crs: "EPSG:32636"           # UTM zone 36N (use 35N = EPSG:32635 west of 30°E)
+  listing_collection_period: "YYYY-MM-DD to YYYY-MM-DD"   # TODO
+  sentinel2_image_date: "YYYY-MM-DD"                      # TODO: from gee/01_sentinel2_rgb.js
+
+data:
+  # Set to false once your manually collected listings are in data/private/listings_raw.csv
+  demo_mode: true
+  raw_listings: "data/private/listings_raw.csv"   # private, git-ignored (has URL + İlan No)
+  demo_listings: "data/raw/listings_demo_SYNTHETIC.csv"
+
+features:
+  buffer_m: 100            # radius for "mean around each point" of rasters
+  # raster name -> file in data/features/rasters (exported from GEE)
+  rasters:
+    ndvi: ndvi.tif
+    ndbi: ndbi.tif
+    mndwi: mndwi.tif
+    viirs: viirs.tif
+    elevation: elevation.tif
+    slope: slope.tif
+    builtup_share: builtup.tif         # 0/1 built-up mask (WorldCover class 50) -> buffer mean = share
+    builtup_change: builtup_change.tif # GHSL built-up surface change 2000->2020
+  landcover_raster: landcover.tif      # ESA WorldCover classes (value at point)
+  # vector layer name -> file in data/features/vectors (from OpenStreetMap)
+  vectors:
+    main_road: main_roads.geojson
+    transit: transit_stops.geojson
+    school: schools.geojson
+    hospital: hospitals.geojson
+    park: parks.geojson
+    river: water.geojson
+
+model:
+  target: unit_tl_m2
+  log_target: true
+  cv_block_size_m: 1000
+  cv_folds: 5
+  random_state: 42
+  fair_band: 0.15          # ±15 % fair-price band
+  grid_resolution_m: 30
+  # reference parcel used for the area-wide value map / price index
+  reference_parcel: {imar_durumu: "Konut", emsal: 1.5, gabari: 12.5, area_m2: 500, tapu_durumu: "Müstakil Tapulu"}
