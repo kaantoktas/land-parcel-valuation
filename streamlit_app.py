@@ -2,8 +2,8 @@
 
 Run locally:  streamlit run streamlit_app.py
 Everything (features, model, prediction, retraining, maps) runs on this backend from local files.
-No Google Earth Engine / Google Maps / other external API is called. The OpenStreetMap basemap is an
-optional background layer only (off by default).
+No Google Earth Engine / Google Maps / other external API is called. The street / satellite basemap is an
+optional background layer only (sidebar toggle); every map and computation works without it.
 """
 import sys
 from pathlib import Path
@@ -23,14 +23,12 @@ from streamlit_folium import st_folium
 from landval.config import FIGURES, OUTPUTS, PREDICTIONS, ROOT, load_config
 from landval.features import SPATIAL_FEATURES, FeatureStore
 from landval.model import build_X, load_bundle, load_oof, predict_unit, registry, spatial_blocks, spatial_cv
-import branca.colormap as bcm
-
 from landval.pipeline import (INDEX_BINS, INDEX_COLORS, INDEX_LABELS, fair_price_label, load_grid, mahalle_index, predict_grid, reference_rows, study_area,
                               value_class, write_grid_tif)
 from landval.schema import IMAR_CATEGORIES, KIMDEN, TAPU_CODES
 from landval.update import (read_table, retrain, save_uploaded_listings, save_vector_upload, training_dataset,
                             validate_upload, validate_vector_upload)
-from landval.webmap import add_continuous_overlay, add_index_overlay, base_map
+from landval.webmap import INDEX_LEGEND, add_continuous_overlay, add_index_overlay, add_legend, base_map
 
 CFG = load_config()
 P = CFG["project"]
@@ -52,9 +50,6 @@ def header():
     st.warning("⚠️ **Guidance only.** The values shown are statistical estimates from a machine-learning model "
                "trained on asking prices of listings. They are **not an official appraisal** by a licensed "
                "valuation expert (SPK lisanslı değerleme uzmanı) and must not be used as one.", icon=None)
-    if CFG["data"]["demo_mode"]:
-        st.error("DEMO MODE: the listings and feature layers currently loaded are **synthetic test data**, "
-                 "not real market data.")
 
 
 # ======================================================================= cached resources
@@ -163,19 +158,35 @@ def parcel_inputs(key, defaults=None):
 LABEL_COLORS = {"Underpriced": "#1a9850", "Fair": "#2b83ba", "Overpriced": "#d7301f"}
 
 
-def add_listing_markers(m, gdf, color_by="price_label", name="Listings"):
+def listing_popup(r) -> str:
+    col = LABEL_COLORS.get(r.price_label, "#555")
+    mh = f"{r.mahalle} · " if isinstance(r.get("mahalle"), str) else ""
+    return f"""<div style="min-width:210px">
+      <div style="font-size:15px;font-weight:700">{r.fiyat_tl:,.0f} TL</div>
+      <div style="color:#666;margin-bottom:6px">{mh}{r.imar_durumu} · {r.m2:,.0f} m²</div>
+      <table style="width:100%;font-size:12.5px">
+        <tr><td>Asking</td><td style="text-align:right"><b>{r.unit_tl_m2:,.0f}</b> TL/m²</td></tr>
+        <tr><td>Predicted</td><td style="text-align:right"><b>{r.pred_tl_m2:,.0f}</b> TL/m²</td></tr>
+        <tr><td>Emsal / Gabari</td><td style="text-align:right">{r.emsal if pd.notna(r.emsal) else "–"} / {r.gabari if pd.notna(r.gabari) else "–"}</td></tr>
+        <tr><td>Tapu</td><td style="text-align:right">{r.tapu_durumu}</td></tr>
+        <tr><td>Date</td><td style="text-align:right">{r.ilan_tarihi}</td></tr>
+      </table>
+      <div style="margin-top:8px;padding:4px 8px;border-radius:8px;background:{col};color:#fff;text-align:center;font-weight:600">
+        {r.price_label} ({r.asking_vs_pred_pct:+.0f} %)</div>
+      <div style="color:#999;font-size:11px;margin-top:4px">{r.ilan_no}</div></div>"""
+
+
+def add_listing_markers(m, gdf, name="Listings", legend=False):
     fg = folium.FeatureGroup(name=name)
     for _, r in gdf.iterrows():
-        col = LABEL_COLORS.get(r.get(color_by), "#555") if color_by == "price_label" else r.get("_color", "#555")
-        html = (f"<b>{r.ilan_no}</b> ({r.get('source', '')})<br>İmar: {r.imar_durumu}<br>Area: {r.m2:,.0f} m²"
-                f"<br>Asking: {r.fiyat_tl:,.0f} TL ({r.unit_tl_m2:,.0f} TL/m²)"
-                f"<br>Predicted: {r.pred_tl_m2:,.0f} TL/m²<br><b>{r.price_label}</b> "
-                f"({r.asking_vs_pred_pct:+.0f} %)<br>Emsal: {r.emsal} · Gabari: {r.gabari} · {r.tapu_durumu}"
-                f"<br>Date: {r.ilan_tarihi}")
-        folium.CircleMarker([r.latitude, r.longitude], radius=5, color="#222", weight=0.6, fill=True,
-                            fill_color=col, fill_opacity=0.9, tooltip=f"{r.ilan_no}: {r.unit_tl_m2:,.0f} TL/m²",
-                            popup=folium.Popup(html, max_width=280)).add_to(fg)
+        folium.CircleMarker([r.latitude, r.longitude], radius=7, color="#ffffff", weight=2, fill=True,
+                            fill_color=LABEL_COLORS.get(r.price_label, "#555"), fill_opacity=0.95,
+                            tooltip=f"{r.fiyat_tl:,.0f} TL · {r.unit_tl_m2:,.0f} TL/m²",
+                            popup=folium.Popup(listing_popup(r), max_width=300)).add_to(fg)
     fg.add_to(m)
+    if legend:
+        add_legend(m, "Listings: asking vs predicted", [(c, f"{l} ({'< −' if l == 'Underpriced' else '> +' if l == 'Overpriced' else '±'}{BAND:.0%})")
+                                                         for l, c in LABEL_COLORS.items()], left=True)
 
 
 def nearest_listing(gdf, lat, lon):
@@ -197,12 +208,12 @@ def page_map():
         if show_idx:
             g = get_grid(current_version())
             add_index_overlay(m, g["index"], g["transform"])
-        add_listing_markers(m, gdf)
+        add_listing_markers(m, gdf, legend=True)
         click = st.session_state.get("map_click")
         if click:
             folium.Marker([click[0], click[1]], icon=folium.Icon(color="red", icon="info-sign")).add_to(m)
-        folium.LayerControl().add_to(m)
-        out = st_folium(m, key="map_main", height=600, use_container_width=True,
+        folium.LayerControl(collapsed=True).add_to(m)
+        out = st_folium(m, key="map_main", height=640, use_container_width=True,
                         returned_objects=["last_clicked", "last_object_clicked"])
     with right:
         obj = out.get("last_object_clicked") if out else None
@@ -274,10 +285,9 @@ def page_fair():
     st.markdown(f"<div style='font-size:1.6rem;font-weight:700;color:{color}'>{lab.upper()}</div>"
                 f"<div>Rule: asking more than {BAND:.0%} below the prediction = underpriced, more than {BAND:.0%} "
                 f"above = overpriced, otherwise fair.</div>", unsafe_allow_html=True)
-    m = base_map(st.session_state.basemap, zoom=14)
-    m.location = [lat, lon]
-    folium.Marker([lat, lon], tooltip=lab, icon=folium.Icon(color="red")).add_to(m)
-    st_folium(m, key="fair_map", height=350, use_container_width=True, returned_objects=[])
+    m = base_map(st.session_state.basemap, zoom=16, center=[lat, lon])
+    folium.Marker([lat, lon], tooltip=lab, icon=folium.Icon(color="red", icon="home", prefix="fa")).add_to(m)
+    st_folium(m, key="fair_map", height=380, use_container_width=True, returned_objects=[])
 
 
 def page_search():
@@ -302,8 +312,8 @@ def page_search():
                                                f"width:22px;height:22px;text-align:center;font-weight:700;"
                                                f"line-height:22px;border:2px solid #fff'>{k}</div>")).add_to(fg)
     fg.add_to(m)
-    folium.LayerControl().add_to(m)
-    st_folium(m, key="search_map", height=480, use_container_width=True, returned_objects=[])
+    folium.LayerControl(collapsed=True).add_to(m)
+    st_folium(m, key="search_map", height=560, use_container_width=True, returned_objects=[])
     show = best[["ilan_no", "imar_durumu", "m2", "fiyat_tl", "unit_tl_m2", "pred_tl_m2", "value_score", "price_label",
                  "emsal", "tapu_durumu"]]
     st.dataframe(show.round(2), width="stretch", hide_index=True)
@@ -330,9 +340,9 @@ def page_filter():
         mask = np.isin(value_class(np.nan_to_num(idx, nan=-1)), grid_classes) & ~np.isnan(idx)
         idx[~mask] = np.nan
         add_index_overlay(m, idx, g["transform"], name="Selected value classes")
-    add_listing_markers(m, sub)
-    folium.LayerControl().add_to(m)
-    st_folium(m, key="filter_map", height=520, use_container_width=True, returned_objects=[])
+    add_listing_markers(m, sub, legend=True)
+    folium.LayerControl(collapsed=True).add_to(m)
+    st_folium(m, key="filter_map", height=580, use_container_width=True, returned_objects=[])
     c1, c2 = st.columns(2)
     c1.write("Listings by imar and price label")
     c1.dataframe(pd.crosstab(sub.imar_durumu, sub.price_label, margins=True), width="stretch")
@@ -362,8 +372,8 @@ def page_scenario():
     if res is not None:
         add_continuous_overlay(m, res["delta"], base["transform"], -res["lim"], res["lim"], "RdBu",
                                "Change in predicted TL/m² (%)", "Scenario change (%)")
-    folium.LayerControl().add_to(m)
-    out = st_folium(m, key="scen_map", height=520, use_container_width=True, returned_objects=["last_clicked"])
+    folium.LayerControl(collapsed=True).add_to(m)
+    out = st_folium(m, key="scen_map", height=580, use_container_width=True, returned_objects=["last_clicked"])
     clk = out.get("last_clicked") if out else None
     if clk and st.session_state.get("scen_last") != (clk["lat"], clk["lng"]):
         st.session_state.scen_last = (clk["lat"], clk["lng"])
@@ -429,15 +439,12 @@ def page_index():
                            tooltip=folium.GeoJsonTooltip(["mahalle", "pred_tl_m2", "price_index"],
                                                          aliases=["Mahalle", "Median TL/m²", "Index"],
                                                          localize=True)).add_to(m)
-            bcm.StepColormap(INDEX_COLORS, index=[0, *INDEX_BINS, 400], vmin=0, vmax=400,
-                             caption="Price index (median = 100): " + " | ".join(INDEX_LABELS)).add_to(m)
+            add_legend(m, "Mahalle price index<br><span style='font-weight:400'>district median = 100</span>",
+                       INDEX_LEGEND)
             st.dataframe(mh.drop(columns="geometry").sort_values("price_index", ascending=False).round(1),
                          hide_index=True, width="stretch")
-    folium.LayerControl().add_to(m)
-    st_folium(m, key="index_map", height=560, use_container_width=True, returned_objects=[])
-    st.markdown("**Legend:** " + " ".join(
-        f"<span style='background:{c};padding:2px 8px;margin-right:4px;border:1px solid #999'>{l}</span>"
-        for c, l in zip(INDEX_COLORS, INDEX_LABELS)), unsafe_allow_html=True)
+    folium.LayerControl(collapsed=True).add_to(m)
+    st_folium(m, key="index_map", height=620, use_container_width=True, returned_objects=[])
 
 
 def page_upload():
@@ -508,7 +515,7 @@ def page_upload():
             for col, gg, lab in [(c1, gb, f"Before ({b['version']})"), (c2, ga, f"After ({a['version']})")]:
                 with col:
                     st.markdown(f"**{lab}**: median {gg['median']:,.0f} TL/m²")
-                    mm = base_map(st.session_state.basemap, zoom=11)
+                    mm = base_map(st.session_state.basemap, zoom=12)
                     add_index_overlay(mm, gg["index"], gg["transform"])
                     st_folium(mm, key=f"upd_{lab}", height=380, use_container_width=True, returned_objects=[])
 
@@ -578,8 +585,9 @@ with st.sidebar:
     st.caption("Group: " + ", ".join(m["name"] for m in P["members"]))
     st.caption(f"Supervisor: {P['supervisor']}")
     page = st.radio("Page", list(PAGES))
-    st.session_state.basemap = st.toggle("Online basemap (optional, OSM)", value=False,
-                                         help="Only a background. All data and processing are local.")
+    st.session_state.basemap = st.toggle("Background map (street / satellite)", value=True,
+                                         help="Optional online background only. All data, predictions and maps are "
+                                              "computed locally; switch it off and the app still works.")
     st.caption(f"Model: {current_version()} · fair band ±{BAND:.0%}")
 PAGES[page]()
 st.markdown("---")

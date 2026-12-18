@@ -20,7 +20,7 @@ KIMDEN = ["Sahibinden", "Emlak Ofisinden", "İnşaat Firmasından", "Bankadan"]
 
 # columns every new-listing upload must have (template: templates/listings_template.csv)
 REQUIRED_UPLOAD_COLS = ["latitude", "longitude", "fiyat_tl", "m2", "imar_durumu"]
-OPTIONAL_UPLOAD_COLS = ["ilan_no", "ilan_tarihi", "emsal", "gabari", "tapu_durumu", "kimden"]
+OPTIONAL_UPLOAD_COLS = ["ilan_no", "ilan_tarihi", "mahalle", "emsal", "gabari", "tapu_durumu", "kimden"]
 PRIVATE_COLS = ["url", "ilan_no"]   # never published
 
 

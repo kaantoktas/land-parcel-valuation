@@ -42,7 +42,7 @@ This project estimates land value (TL/m²) for "Satılık Arsa" parcels in a dis
 | Retrain, then compare before/after accuracy and maps, with model version and date | Upload & update model |
 | Download the valuation results (CSV, GeoJSON, GeoTIFF) | Model & downloads |
 
-**The application is standalone.** The trained model, the data and all processing (feature extraction, upload, retraining, prediction, map rendering) run on its own backend from files in `data/` and `outputs/`. It never calls Google Earth Engine, Google Maps or any other external API. The OpenStreetMap basemap is an optional background toggle and is off by default.
+**The application is standalone.** The trained model, the data and all processing (feature extraction, upload, retraining, prediction, map rendering) run on its own backend from files in `data/` and `outputs/`. It never calls Google Earth Engine, Google Maps or any other external API. The street / satellite basemap (Esri, OpenStreetMap tiles) is only an optional background layer: switch it off in the sidebar and every map, prediction and computation still works.
 
 ## Repository structure
 
@@ -109,6 +109,7 @@ Log in to zenodo.org with GitHub and enable this repository under *GitHub*. Then
 * **Validation:** 1 km spatial blocks with 5-fold GroupKFold, so test listings are always in blocks the model never saw.
 * **Tuning:** each model is trained again with 3 hyper-parameter sets. All trials are in `outputs/tuning_results.csv`.
 * **Rasters:** all GEE layers are exported at 30 m (VIIRS 464 m, GHSL 100 m) to keep the 1,131 km² district small enough for GitHub and the hosted app.
+* **Demo data:** until the collected listings are added, `data/raw/listings_demo_SYNTHETIC.csv` holds synthetic sample listings placed in the real OSM mahalle polygons and villages of İnegöl, and the rasters are synthetic stand-ins for the GEE exports (`scripts/00_make_demo_data.py`).
 * **Map:** a reference parcel (Konut, emsal 1.5, 500 m², Müstakil Tapulu) is predicted on every 30 m cell. Index = 100 × value / median.
 
 ## License

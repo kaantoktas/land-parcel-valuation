@@ -14,6 +14,7 @@ One row = one "Satılık Arsa" listing (parcel centroid). CRS: WGS84 (EPSG:4326)
 |---|---|---|---|
 | `ilan_no` | – | listing | Pseudonymous id (`L0001` …). The real İlan No and URL are kept only in the private report appendix (`data/private/`, not on GitHub) |
 | `ilan_tarihi` | date | listing | Listing date (İlan Tarihi) |
+| `mahalle` | text | listing | Mahalle / village of the parcel (optional) |
 | `latitude`, `longitude` | degrees | listing map location | Parcel centroid, WGS84 |
 | `x`, `y` | m | computed | Projected coordinates, EPSG:32635 |
 | `fiyat_tl` | TL | listing | Asking price (Fiyat) |
@@ -61,6 +62,8 @@ Euclidean distance in metres (EPSG:32635) to the nearest feature.
 | `dist_park_m` | m | `leisure=park/garden/playground` | same |
 | `dist_river_m` | m | `natural=water/coastline`, `waterway=river/stream/canal` | same |
 
+`places.geojson` (`place=village/suburb/neighbourhood/quarter/hamlet`, 125 points) is used only to place the demo listings.
+
 Optional: `mahalle.geojson` (`boundary=administrative`, `admin_level=8/10`; OSM currently maps 19 mahalle polygons inside İnegöl, mostly the town), used only for the mahalle price index.
 
 ## Model outputs
@@ -68,7 +71,7 @@ Optional: `mahalle.geojson` (`boundary=administrative`, `admin_level=8/10`; OSM 
 | Column | Unit | Description |
 |---|---|---|
 | `pred_tl_m2` | TL/m² | Predicted unit value (listings: out-of-fold spatial-CV prediction) |
-| `price_index` | median = 100 | 100 × predicted / study-area median (grid, reference parcel) |
+| `price_index` | median = 100 | 100 × predicted / study-area median (grid, reference parcel). Map classes are log-spaced: < 50, 50–100, 100–200, …, > 3,200 |
 | `asking_vs_pred_pct` | % | (asking − predicted) / predicted |
 | `price_label` | – | Underpriced (< −15 %), Fair (±15 %), Overpriced (> +15 %) |
 | `lisa_I`, `lisa_p`, `lisa_cluster` | – | Local Moran's I of log TL/m² (8-NN, 999 permutations) |

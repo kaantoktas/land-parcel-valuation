@@ -14,7 +14,7 @@ from .features import SPATIAL_FEATURES, FeatureStore
 from .model import build_X, predict_unit
 from .schema import clean_listings
 
-PUBLIC_COLS = ["ilan_no", "ilan_tarihi", "latitude", "longitude", "x", "y", "fiyat_tl", "m2",
+PUBLIC_COLS = ["ilan_no", "ilan_tarihi", "mahalle", "latitude", "longitude", "x", "y", "fiyat_tl", "m2",
                "imar_durumu", "emsal", "gabari", "tapu_durumu", "kimden", "unit_tl_m2"]
 
 
@@ -176,10 +176,10 @@ def mahalle_index(grid: dict) -> gpd.GeoDataFrame | None:
     return mh.dropna(subset=["pred_tl_m2"]).to_crs(4326)
 
 
-INDEX_BINS = [50, 70, 90, 110, 130, 200]
-INDEX_LABELS = ["Very low (<50)", "Low (50–70)", "Below avg. (70–90)", "Average (90–110)",
-                "Above avg. (110–130)", "High (130–200)", "Very high (>200)"]
-INDEX_COLORS = ["#1a9850", "#66bd63", "#d9ef8b", "#ffffbf", "#fee08b", "#f46d43", "#a50026"]
+# log-spaced classes: land values span two orders of magnitude between farmland and the town centre
+INDEX_BINS = [50, 100, 200, 400, 800, 1600, 3200]
+INDEX_LABELS = ["< 50", "50–100", "100–200", "200–400", "400–800", "800–1,600", "1,600–3,200", "> 3,200"]
+INDEX_COLORS = ["#ffffcc", "#ffeda0", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#99000d"]
 
 
 def value_class(pred_index) -> np.ndarray:
