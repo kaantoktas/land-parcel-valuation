@@ -22,10 +22,10 @@ from streamlit_folium import st_folium
 
 from landval.config import FIGURES, OUTPUTS, PREDICTIONS, ROOT, load_config
 from landval.features import SPATIAL_FEATURES, FeatureStore
-from landval.model import build_X, load_bundle, predict_unit, registry, spatial_blocks, spatial_cv
+from landval.model import build_X, load_bundle, load_oof, predict_unit, registry, spatial_blocks, spatial_cv
 import branca.colormap as bcm
 
-from landval.pipeline import (INDEX_BINS, INDEX_COLORS, INDEX_LABELS, fair_price_label, mahalle_index, predict_grid, reference_rows, study_area,
+from landval.pipeline import (INDEX_BINS, INDEX_COLORS, INDEX_LABELS, fair_price_label, load_grid, mahalle_index, predict_grid, reference_rows, study_area,
                               value_class, write_grid_tif)
 from landval.schema import IMAR_CATEGORIES, KIMDEN, TAPU_CODES
 from landval.update import (read_table, retrain, save_uploaded_listings, save_vector_upload, training_dataset,
@@ -81,8 +81,17 @@ def get_listings(version, _uploads_stamp):
     b = get_bundle(version)
     X = build_X(gdf, gdf[SPATIAL_FEATURES]).reindex(columns=b["features"])
     y = gdf.unit_tl_m2.values
-    groups = spatial_blocks(gdf.x, gdf.y, CFG["model"]["cv_block_size_m"])
-    _, oof = spatial_cv(b["name"], b["params"], X, y, groups)
+    stored = load_oof(version)
+    if stored is not None:
+        # listings in the training set: stored spatial-CV predictions; listings the model was not trained
+        # on (uploaded after this version): the model's own prediction is already out-of-sample
+        oof = gdf.ilan_no.map(stored.set_index("ilan_no").oof_pred_tl_m2).to_numpy(dtype=float)
+        miss = np.isnan(oof)
+        if miss.any():
+            oof[miss] = predict_unit(b, X[miss])
+    else:
+        groups = spatial_blocks(gdf.x, gdf.y, CFG["model"]["cv_block_size_m"])
+        _, oof = spatial_cv(b["name"], b["params"], X, y, groups)
     gdf["pred_tl_m2"] = oof
     gdf["pred_value_tl"] = oof * gdf.m2
     lab, diff = fair_price_label(y, oof)
@@ -92,8 +101,7 @@ def get_listings(version, _uploads_stamp):
 
 @st.cache_data(show_spinner="Predicting the value grid (30 m)…")
 def get_grid(version):
-    res = predict_grid(get_bundle(version), get_store(), tag=version)
-    return res
+    return load_grid(version) or predict_grid(get_bundle(version), get_store(), tag=version)
 
 
 def uploads_stamp():

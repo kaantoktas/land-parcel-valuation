@@ -116,6 +116,25 @@ def predict_grid(bundle, store: FeatureStore, overrides: dict | None = None, ext
     return {"value": value, "index": index, "transform": transform, "median": median, "cells": cells}
 
 
+def load_grid(version: str):
+    """Load a stored grid prediction (written by predict_grid(tag=version)); None if missing or stale."""
+    pv, pi = PREDICTIONS / f"value_grid_{version}.tif", PREDICTIONS / f"price_index_{version}.tif"
+    if not (pv.exists() and pi.exists()):
+        return None
+    X, Y, inside, transform = make_grid()
+    with rasterio.open(pv) as a, rasterio.open(pi) as b:
+        value, index = a.read(1), b.read(1)
+        if value.shape != X.shape or a.transform != transform:
+            return None
+    cfg = load_config()
+    to_wgs = gpd.GeoSeries.from_xy(X[inside], Y[inside], crs=cfg["study_area"]["projected_crs"]).to_crs(4326)
+    pred = value[inside].astype(float)
+    median = float(np.nanmedian(pred))
+    cells = pd.DataFrame({"x": X[inside], "y": Y[inside], "longitude": to_wgs.x.values, "latitude": to_wgs.y.values,
+                          "pred_tl_m2": pred, "price_index": pred / median * 100})
+    return {"value": value, "index": index, "transform": transform, "median": median, "cells": cells}
+
+
 def write_grid_tif(arr, transform, path):
     crs = load_config()["study_area"]["projected_crs"]
     with rasterio.open(path, "w", driver="GTiff", height=arr.shape[0], width=arr.shape[1], count=1,

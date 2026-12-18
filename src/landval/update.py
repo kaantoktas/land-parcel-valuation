@@ -12,7 +12,7 @@ from shapely.geometry import box
 
 from .config import PROCESSED, UPLOADS, load_config
 from .features import FeatureStore
-from .model import (fit_final, load_bundle, metrics, predict_unit, save_bundle, spatial_blocks, spatial_cv,
+from .model import (fit_final, load_bundle, metrics, predict_unit, save_bundle, save_oof, spatial_blocks, spatial_cv,
                     tune_and_compare)
 from .pipeline import build_dataset, model_matrix
 from .schema import validate_listings
@@ -132,18 +132,19 @@ def retrain(store: FeatureStore, full_tune: bool = False, progress=None) -> dict
     if full_tune:
         _, comp, best = tune_and_compare(X, y, groups, progress=progress)
         name = comp.iloc[0]["model"]
-        params, cvm = best[name]["params"], best[name]["metrics"]
+        params, cvm, oof = best[name]["params"], best[name]["metrics"], best[name]["oof"]
     else:
         name, params = old["name"], old["params"]
         if progress:
             progress(0.3, f"Spatial CV of {name} on {len(y)} listings…")
-        cvm, _ = spatial_cv(name, params, X, y, groups)
+        cvm, oof = spatial_cv(name, params, X, y, groups)
     if progress:
         progress(0.8, "Fitting final model…")
     model = fit_final(name, params, X, y)
     n_up = int(new_rows.sum())
     bundle = save_bundle(model, name, params, list(X.columns), cvm, len(y),
                          note=f"retrained in web app with {n_up} uploaded listings")
+    save_oof(bundle["version"], gdf.ilan_no, oof)
     report["after"] = {"version": bundle["version"], "created": bundle["created"], "model": name,
                        "n_train": len(y), **cvm}
     (UPLOADS / f"update_report_{bundle['version']}.json").write_text(json.dumps(report, indent=2))

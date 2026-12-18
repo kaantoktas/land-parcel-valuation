@@ -14,7 +14,7 @@ import numpy as np
 import shap
 
 from landval.config import FIGURES, OUTPUTS, PROCESSED, load_config
-from landval.model import fit_final, reset_registry, save_bundle, spatial_blocks, tune_and_compare
+from landval.model import fit_final, reset_registry, save_bundle, save_oof, spatial_blocks, tune_and_compare
 from landval.pipeline import model_matrix
 
 cfg = load_config()["model"]
@@ -39,6 +39,7 @@ model = fit_final(best_name, b["params"], X, y)
 reset_registry()   # initial training always becomes v1
 bundle = save_bundle(model, best_name, b["params"], list(X.columns), b["metrics"], len(y),
                      note="initial training (scripts/03_train_models.py)")
+save_oof(bundle["version"], gdf.ilan_no, b["oof"])
 print(f"\nBest model: {best_name} -> saved as {bundle['version']}")
 
 # --- figures ---------------------------------------------------------------

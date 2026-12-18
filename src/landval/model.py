@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime
 
 import joblib
@@ -18,6 +19,21 @@ from .features import SPATIAL_FEATURES
 from .schema import encode_ad_features
 
 REGISTRY = MODELS / "registry.json"
+
+
+def _n_jobs() -> int:
+    """Few threads: containers (e.g. Streamlit Cloud) report the host's CPU count, and
+    oversubscribing threads makes XGBoost/LightGBM extremely slow on small data."""
+    if "LANDVAL_N_JOBS" in os.environ:
+        return int(os.environ["LANDVAL_N_JOBS"])
+    try:
+        cpus = len(os.sched_getaffinity(0))
+    except AttributeError:
+        cpus = os.cpu_count() or 1
+    return max(1, min(cpus, 4))
+
+
+N_JOBS = _n_jobs()
 
 # Hyper-parameter candidates: each model is trained again with every set and the
 # best set (lowest spatial-CV RMSE) is kept.
@@ -46,11 +62,11 @@ PARAM_GRID = {
 def make_model(name: str, params: dict):
     rs = load_config()["model"]["random_state"]
     if name == "RandomForest":
-        return RandomForestRegressor(random_state=rs, n_jobs=-1, **params)
+        return RandomForestRegressor(random_state=rs, n_jobs=N_JOBS, **params)
     if name == "XGBoost":
-        return XGBRegressor(random_state=rs, n_jobs=-1, tree_method="hist", **params)
+        return XGBRegressor(random_state=rs, n_jobs=N_JOBS, tree_method="hist", **params)
     if name == "LightGBM":
-        return LGBMRegressor(random_state=rs, n_jobs=-1, verbose=-1, **params)
+        return LGBMRegressor(random_state=rs, n_jobs=N_JOBS, verbose=-1, **params)
     raise ValueError(name)
 
 
@@ -158,9 +174,19 @@ def load_bundle(version: str | None = None) -> dict:
     return joblib.load(MODELS / f"model_{version}.joblib")
 
 
+def save_oof(version: str, ids, oof):
+    """Out-of-fold (spatial CV) predictions of the training listings for a model version."""
+    pd.DataFrame({"ilan_no": list(ids), "oof_pred_tl_m2": oof}).to_csv(MODELS / f"oof_{version}.csv", index=False)
+
+
+def load_oof(version: str) -> pd.DataFrame | None:
+    p = MODELS / f"oof_{version}.csv"
+    return pd.read_csv(p) if p.exists() else None
+
+
 def reset_registry():
     """Start a fresh registry (initial training). Old model files are removed."""
-    for f in MODELS.glob("model_v*.joblib"):
+    for f in [*MODELS.glob("model_v*.joblib"), *MODELS.glob("oof_v*.csv")]:
         f.unlink()
     REGISTRY.unlink(missing_ok=True)
 
