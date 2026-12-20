@@ -18,12 +18,12 @@ study_area:
   bbox: [29.23, 39.82, 29.81, 40.22]    # lon_min, lat_min, lon_max, lat_max (WGS84), district + margin
   city_centre: [29.5097, 40.0800]       # lon, lat: İnegöl town centre (OSM place=town node)
   projected_crs: "EPSG:32635"           # UTM zone 35N
-  listing_collection_period: "YYYY-MM-DD to YYYY-MM-DD"   # TODO
+  listing_collection_period: "2026-12-06 to 2026-12-19"
   sentinel2_image_date: "YYYY-MM-DD"                      # TODO: from gee/01_sentinel2_rgb.js
 
 data:
   # Set to false once your manually collected listings are in data/private/listings_raw.csv
-  demo_mode: true
+  demo_mode: false
   raw_listings: "data/private/listings_raw.csv"   # private, git-ignored (has URL + İlan No)
   demo_listings: "data/raw/listings_demo_SYNTHETIC.csv"
 

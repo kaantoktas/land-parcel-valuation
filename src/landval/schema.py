@@ -44,8 +44,8 @@ def _canon(value, options, aliases=None, default=None):
 
 IMAR_ALIASES = {
     "ticari + konut": "Ticari + Konut", "ticari+konut": "Ticari + Konut", "konut + ticari": "Ticari + Konut",
-    "bağ": "Bağ & Bahçe", "bahçe": "Bağ & Bahçe", "depo": "Depo & Antrepo", "sanayi": "Sanayi",
-    "tarla": "Tarla", "villa": "Villa", "turizm": "Turizm",
+    "tarla": "Tarla", "arazi": "Tarla", "bağ": "Bağ & Bahçe", "bahçe": "Bağ & Bahçe", "depo": "Depo & Antrepo", "sanayi": "Sanayi",
+    "villa": "Villa", "turizm": "Turizm",
 }
 TAPU_ALIASES = {"müstakil": "Müstakil Tapulu", "hisseli": "Hisseli Tapu", "irtifak": "Kat İrtifakı",
                 "mülkiyet": "Kat Mülkiyeti", "tahsis": "Tahsis", "zilliyet": "Zilliyet"}

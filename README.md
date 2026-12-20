@@ -14,7 +14,7 @@
 **Hosted web GIS application:** https://land-parcel-valuation-rdftus45lhk9rewmvlwtoo.streamlit.app
 **GitHub repository:** https://github.com/kaantoktas/land-parcel-valuation
 **Zenodo DOI:** https://doi.org/10.5281/zenodo.XXXXXXX
-**Study area:** İnegöl district, Bursa (1,131 km², OSM boundary relation 1273938). Listings collected YYYY-MM-DD to YYYY-MM-DD; Sentinel-2 image date YYYY-MM-DD.
+**Study area:** İnegöl district, Bursa (1,131 km², OSM boundary relation 1273938). Listings collected 2026-12-06 to 2026-12-19 (300 real sahibinden.com listings, 298 used after cleaning); Sentinel-2 image date YYYY-MM-DD.
 
 > ⚠️ Results are **guidance only** and are **not an official appraisal** by a licensed valuation expert.
 
@@ -109,7 +109,7 @@ Log in to zenodo.org with GitHub and enable this repository under *GitHub*. Then
 * **Validation:** 1 km spatial blocks with 5-fold GroupKFold, so test listings are always in blocks the model never saw.
 * **Tuning:** each model is trained again with 3 hyper-parameter sets. All trials are in `outputs/tuning_results.csv`.
 * **Rasters:** all GEE layers are exported at 30 m (VIIRS 464 m, GHSL 100 m) to keep the 1,131 km² district small enough for GitHub and the hosted app.
-* **Demo data:** until the collected listings are added, `data/raw/listings_demo_SYNTHETIC.csv` holds synthetic sample listings placed in the real OSM mahalle polygons and villages of İnegöl, and the rasters are synthetic stand-ins for the GEE exports (`scripts/00_make_demo_data.py`).
+* **Data:** the model is trained on 300 real "Satılık Arsa" listings from İnegöl collected by hand on sahibinden.com (6–19 Dec 2026). One listing lies outside the study-area bbox and one has an implausible area (1,339,000 m², 7 TL/m²) and was removed, leaving 298. The raw file with URLs stays in `data/private/` (git-ignored). **The raster layers in `data/features/rasters/` are still the synthetic stand-ins from `scripts/00_make_demo_data.py` until the GEE exports are downloaded** (see "Using the real data").
 * **Map:** a reference parcel (Konut, emsal 1.5, 500 m², Müstakil Tapulu) is predicted on every 30 m cell. Index = 100 × value / median.
 
 ## License

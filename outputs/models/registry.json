@@ -3,23 +3,24 @@
   "versions": [
     {
       "version": "v1",
-      "created": "2026-12-18 17:26",
-      "model": "XGBoost",
+      "created": "2026-12-21 00:04",
+      "model": "LightGBM",
       "params": {
-        "n_estimators": 800,
-        "learning_rate": 0.02,
-        "max_depth": 3,
-        "subsample": 0.7,
-        "colsample_bytree": 0.7,
-        "min_child_weight": 3
+        "n_estimators": 600,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 10,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8
       },
-      "n_train": 320,
+      "n_train": 298,
       "note": "initial training (scripts/03_train_models.py)",
-      "cv_r2": 0.8604316324638515,
-      "cv_rmse": 4669.185510251976,
-      "cv_mae": 2580.227698102682,
-      "cv_r2_fold_sd": 0.06536496516282425,
-      "cv_rmse_fold_sd": 1113.7135629330685
+      "cv_r2": 0.6193258591574535,
+      "cv_rmse": 3619.8351864852384,
+      "cv_mae": 1528.9167341795762,
+      "cv_r2_fold_sd": 0.11689292008195189,
+      "cv_rmse_fold_sd": 1350.5328122345413
     }
   ]
 }
